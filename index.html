@@ -1,0 +1,3049 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>廣達《游於藝》鳴蟲特展－蟲蟲大樂團 AR 活動拍貼機（展覽現場直連版）</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Playful Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&family=Noto+Sans+TC:wght@500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- QRCode.js 產生掃描下載用 QR Code -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Quicksand', 'Noto Sans TC', 'sans-serif'],
+                        playful: ['Fredoka One', 'Quicksand', 'Noto Sans TC', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FDFBF7',
+                        forestGreen: '#2E7D32',
+                        leafGreen: '#4CAF50',
+                        lightMeadow: '#E8F5E9',
+                        sunAmber: '#F59E0B',
+                        lightAmber: '#FEF3C7',
+                        skyNote: '#0284C7',
+                        lightSky: '#E0F2FE',
+                        pastelYellow: '#FFF4D0',
+                        pastelPink: '#FFD6EC',
+                        pastelBlue: '#D6ECFF',
+                        pastelGreen: '#D3F1DF',
+                        pastelOrange: '#FFE3D3',
+                        ink: '#332D2D',
+                    },
+                    boxShadow: {
+                        'cartoon': '5px 5px 0px 0px #332D2D',
+                        'cartoon-sm': '3px 3px 0px 0px #332D2D',
+                        'cartoon-lg': '8px 8px 0px 0px #332D2D',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #FDFBF7;
+            background-image: radial-gradient(#C8E6C9 1.8px, transparent 1.8px), radial-gradient(#FDE68A 1.8px, #FDFBF7 1.8px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+        /* 自訂捲軸 */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDFBF7;
+            border-left: 3px solid #332D2D;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #A5D6A7;
+            border: 3px solid #332D2D;
+            border-radius: 999px;
+        }
+        .hand-drawn-border {
+            border: 4px solid #332D2D;
+        }
+        .hand-drawn-border-sm {
+            border: 2px solid #332D2D;
+        }
+        /* 貼紙選取框 */
+        .sticker-wrapper.active {
+            border: 2px dashed #332D2D;
+            background: rgba(255, 255, 255, 0.35);
+            border-radius: 12px;
+        }
+        .sticker-wrapper .handle {
+            display: none;
+        }
+        .sticker-wrapper.active .handle {
+            display: flex;
+        }
+        /* 音符飄動動畫（看見聲音） */
+        @keyframes floatNote {
+            0% { transform: translateY(380px) translateX(0px) rotate(-10deg) scale(0.8); opacity: 0; }
+            15% { opacity: 0.9; }
+            50% { transform: translateY(180px) translateX(18px) rotate(12deg) scale(1.05); }
+            85% { opacity: 0.85; }
+            100% { transform: translateY(-30px) translateX(-12px) rotate(-8deg) scale(0.9); opacity: 0; }
+        }
+        .floating-note {
+            position: absolute;
+            top: 0;
+            pointer-events: none;
+            font-weight: bold;
+            text-shadow: 2px 2px 0px #FFFFFF, 3px 3px 0px rgba(51, 45, 45, 0.35);
+            animation: floatNote linear infinite;
+        }
+    </style>
+</head>
+<body class="font-sans text-ink min-h-screen flex flex-col selection:bg-pastelGreen selection:text-ink">
+
+    <!-- 頂部導覽列 -->
+    <header class="w-full py-4 px-6 flex flex-wrap justify-between items-center gap-4 bg-lightMeadow hand-drawn-border border-t-0 border-l-0 border-r-0 z-10">
+        <div class="flex items-center gap-3">
+            <span class="text-4xl animate-bounce">🦗</span>
+            <div>
+                <h1 class="font-playful text-xl md:text-3xl tracking-wide flex flex-wrap items-center gap-2 text-forestGreen">
+                    廣達《游於藝》鳴蟲展 活動拍貼機
+                    <span class="text-xs md:text-sm bg-sunAmber text-ink px-2.5 py-0.5 rounded-full font-sans hand-drawn-border-sm">蟲蟲大樂團</span>
+                    <span class="text-[11px] bg-white text-forestGreen px-2 py-0.5 rounded-full font-sans hand-drawn-border-sm">☁️ 展覽直連版</span>
+                </h1>
+                <p class="text-xs font-bold text-gray-600">聽見自然的聲音！與蟋蟀、蟬、螽斯一起拍下專屬生態美感紀念照</p>
+            </div>
+        </div>
+        <!-- 輔助說明與互動按鈕 -->
+        <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-stop-audio" onclick="stopAllAudio(true)" class="bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold py-2 px-4 rounded-full hand-drawn-border shadow-cartoon-sm transition-all transform active:translate-y-1 active:shadow-none text-sm flex items-center gap-1.5">
+                <i class="fa-solid fa-stop"></i> <span id="stop-audio-text">停止音效</span>
+            </button>
+            <button id="btn-notes-toggle" onclick="toggleNotesEffect()" class="bg-pastelYellow hover:bg-amber-200 text-ink font-bold py-2 px-4 rounded-full hand-drawn-border shadow-cartoon-sm transition-all transform active:translate-y-1 active:shadow-none text-sm">
+                <i class="fa-solid fa-music mr-1"></i> <span id="notes-btn-text">音符特效：開</span>
+            </button>
+            <button onclick="toggleModal('help-modal')" class="bg-pastelBlue hover:bg-sky-200 text-ink font-bold py-2 px-4 rounded-full hand-drawn-border shadow-cartoon-sm transition-all transform active:translate-y-1 active:shadow-none text-sm">
+                <i class="fa-solid fa-magnifying-glass mr-1"></i> 活動教學
+            </button>
+        </div>
+    </header>
+
+    <!-- 主要操作區塊 -->
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- 左側：AR 相機與編輯畫布 (佔 7 格) -->
+        <section class="lg:col-span-7 flex flex-col gap-4">
+            
+            <!-- 置頂：相機狀態與控制列 -->
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-3 rounded-2xl hand-drawn-border shadow-cartoon-sm">
+                <div class="flex items-center gap-2 pl-1">
+                    <div id="cam-status-indicator" class="w-3 h-3 rounded-full bg-gray-300 transition-colors"></div>
+                    <span class="text-sm font-bold text-gray-600"><i class="fa-solid fa-camera mr-1"></i> 視訊鏡頭設定</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="btn-toggle-cam" onclick="toggleCamera()" class="bg-pastelGreen hover:bg-emerald-200 text-ink font-bold py-2 px-4 rounded-xl hand-drawn-border-sm shadow-cartoon-sm text-xs flex items-center gap-2 transition-all active:translate-y-0.5">
+                        <i class="fa-solid fa-video"></i> <span id="text-cam-toggle">開啟鏡頭</span>
+                    </button>
+                    <button id="btn-switch-cam" onclick="switchCamera()" class="bg-pastelBlue hover:bg-sky-200 text-ink font-bold py-2 px-3 rounded-xl hand-drawn-border-sm shadow-cartoon-sm text-xs flex items-center justify-center transition-all active:translate-y-0.5 hidden">
+                        <i class="fa-solid fa-camera-rotate text-sm"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 比例與濾鏡切換工具列 -->
+            <div class="flex flex-col gap-2 bg-white p-3 rounded-2xl hand-drawn-border shadow-cartoon-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-gray-200 pb-2">
+                    <span class="text-xs font-bold text-gray-500"><i class="fa-solid fa-crop-simple mr-1"></i> 畫布比例：</span>
+                    <div class="flex gap-1.5">
+                        <button onclick="setAspectRatio('4:3')" id="btn-ratio-4-3" class="ratio-btn bg-pastelYellow hand-drawn-border-sm px-3 py-1 rounded-xl text-xs font-bold transition-all transform active:translate-y-0.5">🌅 橫式 4:3</button>
+                        <button onclick="setAspectRatio('3:4')" id="btn-ratio-3-4" class="ratio-btn bg-white hand-drawn-border-sm px-3 py-1 rounded-xl text-xs font-bold transition-all transform active:translate-y-0.5 opacity-70 hover:opacity-100">📱 直式 3:4</button>
+                        <button onclick="setAspectRatio('1:1')" id="btn-ratio-1-1" class="ratio-btn bg-white hand-drawn-border-sm px-3 py-1 rounded-xl text-xs font-bold transition-all transform active:translate-y-0.5 opacity-70 hover:opacity-100">⏹️ 正方 1:1</button>
+                    </div>
+                </div>
+                <!-- 自然生態與人文濾鏡選擇器 -->
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-gray-500"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> 展覽濾鏡：</span>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button onclick="setFilter('none')" id="filter-none" class="filter-btn bg-pastelYellow hand-drawn-border-sm px-2.5 py-0.5 rounded-lg text-xs font-bold transition-all">原圖</button>
+                        <button onclick="setFilter('forest')" id="filter-forest" class="filter-btn bg-white hand-drawn-border-sm px-2.5 py-0.5 rounded-lg text-xs font-bold transition-all opacity-70">🌿 森系清新</button>
+                        <button onclick="setFilter('sunbeam')" id="filter-sunbeam" class="filter-btn bg-white hand-drawn-border-sm px-2.5 py-0.5 rounded-lg text-xs font-bold transition-all opacity-70">☀️ 盛夏陽光</button>
+                        <button onclick="setFilter('ink')" id="filter-ink" class="filter-btn bg-white hand-drawn-border-sm px-2.5 py-0.5 rounded-lg text-xs font-bold transition-all opacity-70">📜 水墨草蟲</button>
+                        <button onclick="setFilter('night')" id="filter-night" class="filter-btn bg-white hand-drawn-border-sm px-2.5 py-0.5 rounded-lg text-xs font-bold transition-all opacity-70">🌙 夏夜蟲鳴</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1. 畫布容器 -->
+            <div id="canvas-container" class="relative w-full aspect-[4/3] bg-slate-100 rounded-3xl hand-drawn-border shadow-cartoon-lg overflow-hidden flex items-center justify-center transition-all duration-500">
+                
+                <!-- 真實鏡頭 Video -->
+                <video id="video" class="absolute inset-0 w-full h-full object-cover pointer-events-none transform -scale-x-100 hidden transition-all duration-300" autoplay playsinline muted></video>
+                
+                <!-- 備用靜態背景 (森系自然草原漸層) -->
+                <div id="fallback-bg" class="absolute inset-0 w-full h-full bg-gradient-to-tr from-lightMeadow via-cream to-lightAmber flex flex-col justify-center items-center p-6 text-center transition-all duration-300">
+                    <div class="text-6xl animate-bounce mb-4">🎵</div>
+                    <h3 class="font-playful text-xl font-bold mb-2 text-forestGreen">歡迎加入「蟲蟲大樂團」！</h3>
+                    <p class="text-sm text-gray-600 max-w-sm">開啟鏡頭與鳴蟲樂手合照，或在畫布拼貼蟋蟀、蟬與跳動音符！</p>
+                </div>
+
+                <!-- 使用者自訂背景圖層 -->
+                <img id="custom-bg-img" class="absolute inset-0 w-full h-full object-cover hidden pointer-events-none transition-all duration-300" alt="Custom background">
+
+                <!-- 裝飾性飄動音符圖層 (預覽用 + 拍照合成音符點綴) -->
+                <div id="notes-overlay" class="absolute inset-0 pointer-events-none overflow-hidden z-[5]"></div>
+
+                <!-- 浮貼網格 -->
+                <div class="absolute inset-0 opacity-[0.04] pointer-events-none bg-[linear-gradient(to_right,#2E7D32_1px,transparent_1px),linear-gradient(to_bottom,#2E7D32_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+
+                <!-- 互動貼紙容器層 -->
+                <div id="stickers-board" class="absolute inset-0 select-none overflow-hidden touch-none z-10">
+                    <!-- 貼紙動態注入 -->
+                </div>
+
+                <!-- 手繪塗鴉 Canvas 圖層 -->
+                <canvas id="drawing-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+
+                <!-- 載入中動畫 -->
+                <div id="loading-spinner" class="absolute inset-0 bg-cream/90 flex flex-col justify-center items-center z-40 hidden">
+                    <div class="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-forestGreen mb-4"></div>
+                    <p class="font-bold text-lg text-ink" id="loading-text">蟲蟲魔法合成中...</p>
+                </div>
+            </div>
+
+            <!-- 2. 大快門：拍照與生成 -->
+            <div class="flex flex-col gap-2">
+                <button onclick="capturePhoto()" class="w-full bg-forestGreen hover:bg-green-700 text-white font-playful text-2xl py-4 px-6 rounded-3xl hand-drawn-border shadow-cartoon-lg transform hover:-translate-y-0.5 active:translate-y-1 active:shadow-cartoon-sm transition-all flex items-center justify-center gap-3 z-10">
+                    <span class="text-3xl">📸</span> 喀嚓！匯出鳴蟲展拍立得
+                </button>
+            </div>
+
+            <!-- 3. 畫布下方快捷工具列 -->
+            <div class="flex flex-col gap-3 bg-white p-4 rounded-2xl hand-drawn-border shadow-cartoon-sm">
+                <!-- 工具箱模式切換 -->
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-dashed border-gray-200 pb-3">
+                    <div class="flex items-center gap-1">
+                        <span class="text-sm font-bold text-gray-500"><i class="fa-solid fa-toolbox mr-1"></i> 操作模式：</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button id="btn-mode-sticker" onclick="switchControlMode('sticker')" class="bg-pastelYellow text-ink font-bold py-1.5 px-4 rounded-xl hand-drawn-border-sm text-xs flex items-center gap-1.5 shadow-cartoon-sm transition-all">
+                            <i class="fa-solid fa-arrow-pointer"></i> 貼紙調整
+                        </button>
+                        <button id="btn-mode-draw" onclick="switchControlMode('draw')" class="bg-white text-gray-500 hover:text-ink font-bold py-1.5 px-4 rounded-xl hand-drawn-border-sm text-xs flex items-center gap-1.5 transition-all opacity-80 hover:opacity-100">
+                            <i class="fa-solid fa-paintbrush"></i> 自然蠟筆
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 手繪塗鴉專屬自然配色工具列 -->
+                <div id="doodle-toolbar" class="flex flex-wrap items-center justify-between gap-3 bg-lightMeadow/60 p-2.5 rounded-xl border border-gray-200 hidden">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold text-gray-600">自然畫筆：</span>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="setBrushColor('#2E7D32', event)" class="brush-color-btn w-6 h-6 rounded-full bg-[#2E7D32] border-2 border-ink transform scale-110" title="森林綠"></button>
+                            <button onclick="setBrushColor('#F59E0B', event)" class="brush-color-btn w-6 h-6 rounded-full bg-[#F59E0B] border-2 border-transparent hover:scale-110" title="盛夏黃"></button>
+                            <button onclick="setBrushColor('#0284C7', event)" class="brush-color-btn w-6 h-6 rounded-full bg-[#0284C7] border-2 border-transparent hover:scale-110" title="蟬翼藍"></button>
+                            <button onclick="setBrushColor('#E11D48', event)" class="brush-color-btn w-6 h-6 rounded-full bg-[#E11D48] border-2 border-transparent hover:scale-110" title="花瓣紅"></button>
+                            <button onclick="setBrushColor('#8B5A2B', event)" class="brush-color-btn w-6 h-6 rounded-full bg-[#8B5A2B] border-2 border-transparent hover:scale-110" title="樹枝棕"></button>
+                            <button onclick="setBrushColor('#332D2D', event)" class="brush-color-btn w-6 h-6 rounded-full bg-ink border-2 border-transparent hover:scale-110" title="水墨黑"></button>
+                            <button onclick="setBrushColor('eraser', event)" class="brush-color-btn w-6 h-6 rounded-full bg-white border-2 border-gray-300 flex items-center justify-center text-[10px] hover:scale-110" title="橡皮擦">🧼</button>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-4 flex-grow sm:flex-grow-0 justify-end">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold text-gray-600">粗細：</span>
+                            <input type="range" id="brush-size" min="3" max="25" value="8" onchange="updateBrushSize(this.value)" class="w-20 accent-forestGreen cursor-pointer">
+                        </div>
+                        <div class="flex gap-1.5">
+                            <button onclick="undoDoodle()" class="text-xs bg-white hover:bg-gray-100 text-forestGreen font-bold py-1 px-2.5 rounded-lg border border-emerald-200 flex items-center gap-1 transition-all" title="復原上一步">
+                                <i class="fa-solid fa-rotate-left"></i>
+                            </button>
+                            <button onclick="clearDoodle()" class="text-xs bg-white hover:bg-gray-100 text-rose-600 font-bold py-1 px-2.5 rounded-lg border border-rose-200 flex items-center gap-1 transition-all" title="全部清除">
+                                <i class="fa-solid fa-eraser"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 畫布背景與清理 -->
+                <div class="flex flex-wrap items-center justify-end gap-3 pt-1">
+                    <div class="flex items-center gap-2">
+                        <label class="bg-pastelPink hover:bg-pink-200 text-ink font-bold py-2 px-4 rounded-xl hand-drawn-border-sm shadow-cartoon-sm text-xs flex items-center gap-2 cursor-pointer transition-all active:translate-y-0.5">
+                            <i class="fa-solid fa-image"></i> 更換背景
+                            <input type="file" id="bg-upload-input" accept="image/*" class="hidden" onchange="handleBackgroundUpload(event)">
+                        </label>
+                        
+                        <button onclick="clearAllStickers()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold py-2 px-4 rounded-xl hand-drawn-border-sm border-rose-700 shadow-cartoon-sm text-xs flex items-center gap-2 transition-all active:translate-y-0.5">
+                            <i class="fa-solid fa-trash-can"></i> 貼紙全清
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 右側：貼紙選單、上傳貼紙 (佔 5 格) -->
+        <section class="lg:col-span-5 flex flex-col gap-6">
+            
+            <!-- 選取貼紙後的精細微調面板 -->
+            <div id="sticker-modifier-panel" class="bg-lightSky/50 p-4 rounded-3xl hand-drawn-border shadow-cartoon-sm border-dashed transition-all duration-300 opacity-40 pointer-events-none">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-playful text-sm font-bold flex items-center gap-1.5 text-gray-700">
+                        <i class="fa-solid fa-sliders text-forestGreen"></i> 貼紙微調工具（選取後解鎖）
+                    </h3>
+                    <span id="modifier-target-name" class="text-xs bg-ink text-white px-2 py-0.5 rounded-lg font-bold">未選取</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
+                    <button onclick="modifyActiveSticker('flip')" class="bg-white hover:bg-gray-50 text-ink font-bold py-2 px-2 rounded-xl border border-ink text-xs flex items-center justify-center gap-1 transition-all active:scale-95">
+                        <i class="fa-solid fa-arrows-left-right"></i> 翻轉
+                    </button>
+                    <button onclick="modifyActiveSticker('duplicate')" class="bg-white hover:bg-gray-50 text-ink font-bold py-2 px-2 rounded-xl border border-ink text-xs flex items-center justify-center gap-1 transition-all active:scale-95">
+                        <i class="fa-solid fa-clone"></i> 複製
+                    </button>
+                    <button onclick="modifyActiveSticker('playSound')" class="bg-pastelYellow hover:bg-amber-200 text-ink font-bold py-2 px-2 rounded-xl border border-ink text-xs flex items-center justify-center gap-1 transition-all active:scale-95">
+                        <i class="fa-solid fa-volume-high"></i> 播音效
+                    </button>
+                    <button onclick="stopAllAudio(true)" class="bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold py-2 px-2 rounded-xl border border-rose-700 text-xs flex items-center justify-center gap-1 transition-all active:scale-95">
+                        <i class="fa-solid fa-stop"></i> 停音效
+                    </button>
+                </div>
+                <div class="flex items-center gap-3 bg-white p-2.5 rounded-xl border border-gray-200">
+                    <span class="text-xs font-bold text-gray-600 whitespace-nowrap">不透明度：</span>
+                    <input type="range" id="sticker-opacity" min="10" max="100" value="100" oninput="modifyActiveSticker('opacity', this.value)" class="w-full accent-forestGreen cursor-pointer">
+                    <span id="opacity-val" class="text-xs font-bold font-mono w-8 text-right">100%</span>
+                </div>
+            </div>
+
+            <!-- 自訂貼紙上傳區 -->
+            <div class="bg-white p-5 rounded-3xl hand-drawn-border shadow-cartoon-sm relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-12 h-12 bg-pastelYellow rounded-bl-full border-l-4 border-b-4 border-ink flex items-center justify-center font-bold text-lg">🎵</div>
+                <h3 class="font-playful text-lg font-bold mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-cloud-arrow-up text-forestGreen"></i> 上傳手繪昆蟲作品
+                </h3>
+                <p class="text-xs text-gray-500 mb-4">把學生在學習單上手繪的鳴蟲拍照去背後上傳，立刻變成專屬白邊立體貼紙！</p>
+                
+                <!-- 拖曳上傳盒 -->
+                <div id="dropzone" class="border-4 border-dashed border-gray-300 hover:border-ink rounded-2xl p-5 text-center cursor-pointer bg-cream hover:bg-emerald-50/50 transition-colors flex flex-col items-center justify-center gap-2"
+                     onclick="document.getElementById('sticker-upload-input').click()"
+                     ondragover="event.preventDefault(); this.classList.add('border-ink')"
+                     ondragleave="this.classList.remove('border-ink')"
+                     ondrop="handleFileDrop(event)">
+                    <i class="fa-solid fa-bug text-3xl text-forestGreen mb-1"></i>
+                    <p class="text-sm font-bold">點擊或拖曳圖片到這裡</p>
+                    <p class="text-xs text-gray-400">支援 PNG, JPG, WEBP (自動加上白邊陰影)</p>
+                    <input type="file" id="sticker-upload-input" accept="image/*" class="hidden" multiple onchange="handleStickerUpload(event)">
+                </div>
+            </div>
+
+            <!-- 貼紙庫分類與選取 -->
+            <div class="bg-white p-5 rounded-3xl hand-drawn-border shadow-cartoon-sm flex-grow flex flex-col min-h-[360px]">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h3 class="font-playful text-lg font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-leaf text-leafGreen"></i> 選擇蟲蟲大樂團元素
+                    </h3>
+                    <button onclick="openSoundModal()" class="bg-pastelYellow hover:bg-amber-200 text-ink font-bold py-1.5 px-3 rounded-xl hand-drawn-border-sm shadow-cartoon-sm text-xs flex items-center gap-1.5 transition-all active:translate-y-0.5">
+                        <i class="fa-solid fa-sliders text-forestGreen"></i> 管理樂手與音效
+                    </button>
+                </div>
+
+                <!-- 分類標籤頁 -->
+                <div class="flex border-b-4 border-ink mb-4 gap-1 text-sm font-bold overflow-x-auto pb-1 scrollbar-hide">
+                    <button id="tab-insects" onclick="switchCategory('insects', event)" class="category-btn active px-3 py-1.5 rounded-t-xl border-t-4 border-x-4 border-ink bg-pastelYellow -mb-[4px] z-10 whitespace-nowrap">鳴蟲樂手</button>
+                    <button id="tab-music" onclick="switchCategory('music', event)" class="category-btn px-3 py-1.5 rounded-t-xl border-t-4 border-x-4 border-transparent hover:bg-gray-100 -mb-[4px] whitespace-nowrap">樂團與生態</button>
+                    <button id="tab-text" onclick="switchCategory('text', event)" class="category-btn px-3 py-1.5 rounded-t-xl border-t-4 border-x-4 border-transparent hover:bg-gray-100 -mb-[4px] whitespace-nowrap">文字標籤</button>
+                    <button id="tab-emoji" onclick="switchCategory('emoji', event)" class="category-btn px-3 py-1.5 rounded-t-xl border-t-4 border-x-4 border-transparent hover:bg-gray-100 -mb-[4px] whitespace-nowrap">自然表情</button>
+                    <button id="tab-custom" onclick="switchCategory('custom', event)" class="category-btn px-3 py-1.5 rounded-t-xl border-t-4 border-x-4 border-transparent hover:bg-gray-100 -mb-[4px] relative whitespace-nowrap">
+                        我的上傳 <span id="custom-badge" class="absolute -top-1 -right-1 bg-forestGreen text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center hidden">0</span>
+                    </button>
+                </div>
+
+                <!-- 貼紙滾動展示區 -->
+                <div id="stickers-gallery" class="grid grid-cols-4 gap-3 max-h-[290px] overflow-y-auto p-2 border-2 border-dashed border-gray-100 rounded-xl bg-gray-50/50">
+                    <!-- 貼紙項目將由 JS 動態生成 -->
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- 底部說明與版權 -->
+    <footer class="mt-auto py-6 text-center border-t-4 border-ink bg-white font-bold text-sm">
+        <p>🦗 廣達《游於藝》「鳴蟲特展－蟲蟲大樂團」校園巡迴展 活動拍貼機（展覽現場直連版）🎵</p>
+        <p class="text-xs text-gray-400 mt-1">&copy; 2026 Quanta Arts Exhibition • 探索自然生態、聽見昆蟲的音樂饗宴</p>
+    </footer>
+
+    <!-- ================= 互動彈窗模組 ================= -->
+    
+    <!-- 1. 拍照成果彈窗 (拍立得風格) -->
+    <div id="result-modal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white p-5 rounded-3xl hand-drawn-border shadow-cartoon-lg max-w-lg w-full transform scale-95 transition-transform duration-300 flex flex-col gap-4">
+            
+            <!-- 拍立得相框 -->
+            <div class="bg-cream p-4 pb-10 hand-drawn-border shadow-md rounded-xl flex flex-col items-center">
+                <div id="polaroid-frame" class="w-full rounded-lg overflow-hidden hand-drawn-border bg-slate-200 relative" style="aspect-ratio: 4/3;">
+                    <img id="polaroid-img" class="w-full h-full object-cover" src="" alt="Captured polaroid">
+                </div>
+                <!-- 底部手寫字裝飾 -->
+                <input type="text" id="polaroid-text" placeholder="寫下你的觀展心得或鳴蟲悄悄話... 🎵" 
+                       class="w-full text-center mt-6 text-xl font-bold font-playful bg-transparent border-b-2 border-dashed border-gray-400 focus:border-forestGreen outline-none px-2 py-1">
+                <p class="text-[10px] text-gray-400 mt-2" id="polaroid-date"></p>
+            </div>
+
+            <!-- 操作按鈕 -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                <button onclick="downloadPolaroid()" class="bg-pastelGreen hover:bg-emerald-200 text-ink font-bold py-3 px-3 rounded-2xl hand-drawn-border shadow-cartoon-sm flex items-center justify-center gap-1.5 text-sm transition-all active:translate-y-0.5">
+                    <i class="fa-solid fa-download"></i> 儲存照片
+                </button>
+                <button onclick="generatePolaroidQRCode()" class="bg-pastelYellow hover:bg-amber-200 text-ink font-bold py-3 px-3 rounded-2xl hand-drawn-border shadow-cartoon-sm flex items-center justify-center gap-1.5 text-sm transition-all active:translate-y-0.5">
+                    <i class="fa-solid fa-qrcode"></i> QR Code 下載
+                </button>
+                <button onclick="toggleModal('result-modal')" class="col-span-2 sm:col-span-1 bg-gray-100 hover:bg-gray-200 text-ink font-bold py-3 px-3 rounded-2xl hand-drawn-border shadow-cartoon-sm flex items-center justify-center gap-1.5 text-sm transition-all active:translate-y-0.5">
+                    關閉重拍
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1.5 QR Code 掃描下載彈窗 -->
+    <div id="qr-modal" class="fixed inset-0 bg-black/65 z-[60] flex items-center justify-center p-4 hidden">
+        <div class="bg-cream p-5 rounded-3xl hand-drawn-border shadow-cartoon-lg max-w-md w-full flex flex-col items-center gap-3.5 text-center max-h-[92vh] overflow-y-auto">
+            <div class="w-full flex items-center justify-between border-b-2 border-dashed border-gray-300 pb-2.5">
+                <h3 class="font-playful text-xl font-bold text-forestGreen flex items-center gap-2">
+                    <i class="fa-solid fa-qrcode"></i> 掃描下載拍立得
+                </h3>
+                <div class="flex items-center gap-1.5">
+                    <button onclick="toggleQRSettings()" id="btn-qr-settings" class="bg-white hover:bg-pastelYellow text-ink font-bold py-1 px-2.5 rounded-xl border-2 border-ink text-xs flex items-center gap-1 transition-all" title="檢視或調整雲端上傳通道">
+                        <i class="fa-solid fa-gear"></i> 雲端設定
+                    </button>
+                    <button onclick="closeQRModal()" class="w-8 h-8 rounded-full bg-white hover:bg-gray-100 border-2 border-ink flex items-center justify-center text-sm font-bold">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 雲端上傳通道設定面板（已預設內建展覽 GAS 網址） -->
+            <div id="qr-settings-panel" class="w-full bg-white p-3.5 rounded-2xl border-2 border-ink shadow-cartoon-sm text-left flex flex-col gap-3 hidden">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-forestGreen"><i class="fa-solid fa-cloud-arrow-up mr-1"></i> 雲端上傳方式</span>
+                    <span class="text-[10px] bg-lightMeadow text-forestGreen px-2 py-0.5 rounded-full font-bold">已內建展覽專屬通道</span>
+                </div>
+                <select id="qr-provider-select" onchange="onQRProviderChange()" class="w-full border-2 border-ink rounded-xl px-2.5 py-1.5 text-xs font-bold bg-cream outline-none focus:border-forestGreen">
+                    <option value="gas">📁 Google 雲端硬碟（已內建展覽專用 GAS 網址）</option>
+                    <option value="imgbb">🖼️ ImgBB 免費圖床（支援跨網域）</option>
+                    <option value="auto">🌐 自動公開通道（免設定，可能受瀏覽器 CORS 限制）</option>
+                </select>
+
+                <!-- ImgBB 設定區 -->
+                <div id="qr-config-imgbb" class="flex flex-col gap-1.5 hidden">
+                    <label class="text-[11px] font-bold text-gray-600">ImgBB API Key（可至 api.imgbb.com 免費取得）：</label>
+                    <input type="text" id="qr-imgbb-key" placeholder="貼上您的 ImgBB API Key" class="w-full border-2 border-ink rounded-xl px-2.5 py-1.5 text-xs font-mono outline-none focus:border-forestGreen">
+                    <p class="text-[10px] text-gray-500">💡 拍立得預設會在 1 小時後自動過期刪除，保護學生隱私。</p>
+                </div>
+
+                <!-- Google Apps Script 設定區 -->
+                <div id="qr-config-gas" class="flex flex-col gap-1.5">
+                    <label class="text-[11px] font-bold text-gray-600">Google Apps Script 網頁應用程式網址：</label>
+                    <input type="url" id="qr-gas-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full border-2 border-ink rounded-xl px-2.5 py-1.5 text-xs font-mono outline-none focus:border-forestGreen">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 pt-0.5">
+                        <button type="button" onclick="resetDefaultGASUrl()" class="text-[11px] bg-lightMeadow hover:bg-emerald-100 text-forestGreen font-bold px-2.5 py-0.5 rounded-lg border border-forestGreen">
+                            <i class="fa-solid fa-rotate-left mr-1"></i> 恢復內建展覽網址
+                        </button>
+                        <button type="button" onclick="copyGASSnippet()" class="text-[11px] bg-pastelBlue hover:bg-sky-200 text-ink font-bold px-2.5 py-0.5 rounded-lg border border-ink">
+                            <i class="fa-solid fa-code mr-1"></i> 複製 GAS 範本碼
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-1">
+                    <button type="button" onclick="toggleQRSettings()" class="bg-gray-100 hover:bg-gray-200 text-ink font-bold py-1.5 px-3 rounded-xl border border-ink text-xs">收合</button>
+                    <button type="button" onclick="saveQRSettingsAndRetry()" class="bg-forestGreen hover:bg-green-700 text-white font-bold py-1.5 px-4 rounded-xl border-2 border-ink shadow-cartoon-sm text-xs">
+                        儲存並產生 QR Code
+                    </button>
+                </div>
+            </div>
+
+            <!-- 載入中狀態 -->
+            <div id="qr-loading" class="py-8 flex flex-col items-center gap-3">
+                <div class="animate-spin rounded-full h-12 w-12 border-t-4 border-b-4 border-forestGreen"></div>
+                <p class="text-sm font-bold text-gray-600" id="qr-loading-text">正在打包拍立得並上傳至展覽雲端...</p>
+                <p class="text-xs text-gray-400">請稍候片刻</p>
+            </div>
+
+            <!-- QR Code 顯示成功狀態 -->
+            <div id="qr-ready" class="w-full flex flex-col items-center gap-3 hidden">
+                <div class="bg-white p-4 rounded-2xl hand-drawn-border shadow-cartoon-sm flex items-center justify-center">
+                    <div id="qrcode-container" class="flex items-center justify-center"></div>
+                </div>
+                <p class="text-xs font-bold text-gray-600 leading-relaxed">
+                    📱 請使用手機相機掃描上方 QR Code，<br>即可直接開啟大圖並長按儲存到手機相簿！
+                </p>
+                <p id="qr-expire-hint" class="text-[11px] text-forestGreen bg-lightMeadow px-3 py-1 rounded-full border border-forestGreen/40 font-bold">
+                    📱 掃描後直接顯示大圖，長按圖片即可儲存到手機相簿！
+                </p>
+                <div class="w-full grid grid-cols-2 gap-2 pt-1">
+                    <button onclick="copyQRLink()" class="bg-pastelBlue hover:bg-sky-200 text-ink font-bold py-2.5 px-3 rounded-xl hand-drawn-border-sm shadow-cartoon-sm text-xs flex items-center justify-center gap-1.5 transition-all active:scale-95">
+                        <i class="fa-solid fa-link"></i> 複製連結
+                    </button>
+                    <a id="qr-open-link" href="#" target="_blank" rel="noopener noreferrer" class="bg-pastelGreen hover:bg-emerald-200 text-ink font-bold py-2.5 px-3 rounded-xl hand-drawn-border-sm shadow-cartoon-sm text-xs flex items-center justify-center gap-1.5 transition-all active:scale-95">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> 開啟大圖
+                    </a>
+                </div>
+            </div>
+
+            <!-- 上傳失敗備援狀態 -->
+            <div id="qr-error" class="w-full py-2 flex flex-col items-center gap-3 hidden">
+                <div class="text-4xl">📡</div>
+                <p class="text-sm font-bold text-rose-700" id="qr-error-msg">無法連線至雲端上傳服務</p>
+                <p class="text-xs text-gray-600 leading-relaxed bg-white p-3 rounded-xl border border-dashed border-gray-300 text-left">
+                    <strong>💡 排查與備援方式：</strong><br>
+                    1. 請確認現場網路連線正常，且 GAS 已部署為「所有人」可存取。<br>
+                    2. 可點擊 <strong>「⚙️ 雲端設定」</strong> 切換通道，或先點 <strong>「下載圖檔」</strong> 儲存至本機。
+                </p>
+                <div class="w-full flex gap-1.5">
+                    <input type="url" id="qr-manual-url" placeholder="貼上圖片網址手動產生 QR Code..." class="flex-grow border-2 border-ink rounded-xl px-2.5 py-2 text-xs outline-none focus:border-forestGreen bg-white">
+                    <button onclick="generateManualQRCode()" class="bg-pastelBlue hover:bg-sky-200 text-ink font-bold px-3 py-2 rounded-xl border-2 border-ink text-xs whitespace-nowrap">
+                        轉 QR
+                    </button>
+                </div>
+                <div class="w-full grid grid-cols-3 gap-2 pt-1">
+                    <button onclick="openQRSettingsFromError()" class="bg-pastelYellow hover:bg-amber-200 text-ink font-bold py-2.5 px-2 rounded-xl hand-drawn-border-sm shadow-cartoon-sm text-xs flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-gear"></i> 雲端設定
+                    </button>
+                    <button onclick="generatePolaroidQRCode()" class="bg-white hover:bg-gray-100 text-ink font-bold py-2.5 px-2 rounded-xl hand-drawn-border-sm shadow-cartoon-sm text-xs flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-rotate-right"></i> 重試
+                    </button>
+                    <button onclick="closeQRModal(); downloadPolaroid();" class="bg-pastelGreen hover:bg-emerald-200 text-ink font-bold py-2.5 px-2 rounded-xl hand-drawn-border-sm shadow-cartoon-sm text-xs flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-download"></i> 下載圖檔
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. 教學引導彈窗 -->
+    <div id="help-modal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-cream p-6 rounded-3xl hand-drawn-border shadow-cartoon-lg max-w-md w-full flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
+            <h3 class="font-playful text-2xl font-bold flex items-center gap-2 text-forestGreen">
+                🦗 鳴蟲展拍貼機教學
+            </h3>
+            <div class="space-y-3 text-sm text-gray-700 font-medium leading-relaxed">
+                <p class="bg-lightMeadow p-3 rounded-xl hand-drawn-border-sm text-xs">
+                    歡迎來到廣達《游於藝》「鳴蟲特展－蟲蟲大樂團」拍貼機（展覽現場直連版）！本版本已內建展覽專屬雲端通道，換電腦也能直接拍照掃描 QR Code 下載！
+                </p>
+                <div class="flex gap-2">
+                    <span class="text-xl">🎶</span>
+                    <p><strong>1. 認識鳴蟲樂手：</strong>在右側挑選蟋蟀、蟬、螽斯、螻蛄等鳴蟲貼紙，還可以點擊「管理樂手與音效」新增或修改樂手圖示並替換 MP3 音效！</p>
+                </div>
+                <div class="flex gap-2">
+                    <span class="text-xl">🖍️</span>
+                    <p><strong>2. 自然蠟筆與上傳：</strong>可切換「自然蠟筆」畫出聲波與草叢，或上傳學生自己畫的昆蟲圖檔，做成獨一無二的貼紙！</p>
+                </div>
+                <div class="flex gap-2">
+                    <span class="text-xl">📸</span>
+                    <p><strong>3. 匯出觀展拍立得：</strong>按下快門後點選「QR Code 下載」，學生用手機掃描即可開啟大圖並長按儲存到相簿！</p>
+                </div>
+            </div>
+            <button onclick="toggleModal('help-modal')" class="w-full bg-forestGreen hover:bg-green-700 text-white font-bold py-3 rounded-2xl hand-drawn-border shadow-cartoon-sm mt-2 transition-colors">
+                開始探索蟲蟲大樂團！ 🎵
+            </button>
+        </div>
+    </div>
+
+    <!-- 2.5 鳴蟲樂手與音效管理彈窗 (新增/修改樂手圖示與上傳替換 MP3) -->
+    <div id="sound-modal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-cream p-6 rounded-3xl hand-drawn-border shadow-cartoon-lg max-w-2xl w-full flex flex-col gap-4 max-h-[90vh]">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-dashed border-gray-300 pb-3">
+                <div>
+                    <h3 class="font-playful text-xl md:text-2xl font-bold flex items-center gap-2 text-forestGreen">
+                        🦗 鳴蟲樂手與音效管理
+                    </h3>
+                    <p class="text-xs text-gray-500 font-bold mt-0.5">可新增鳴蟲樂手、修改圖示與名稱，或上傳替換專屬 MP3 音效！</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="openMusicianEditor(null)" class="bg-pastelGreen hover:bg-emerald-200 text-ink font-bold py-1.5 px-3 rounded-xl hand-drawn-border-sm shadow-cartoon-sm text-xs flex items-center gap-1.5 transition-all active:scale-95">
+                        <i class="fa-solid fa-plus"></i> 新增鳴蟲樂手
+                    </button>
+                    <button onclick="stopAllAudio(true)" class="bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold py-1.5 px-3 rounded-xl hand-drawn-border-sm border-rose-700 text-xs flex items-center gap-1.5 transition-all active:scale-95">
+                        <i class="fa-solid fa-stop"></i> 停止播放
+                    </button>
+                </div>
+            </div>
+
+            <!-- 新增 / 修改鳴蟲樂手編輯表單 -->
+            <div id="musician-editor-form" class="bg-white p-4 rounded-2xl border-2 border-ink shadow-cartoon-sm flex flex-col gap-3 hidden">
+                <div class="flex items-center justify-between border-b border-dashed border-gray-200 pb-2">
+                    <h4 id="editor-form-title" class="font-playful text-base font-bold text-forestGreen flex items-center gap-1.5">
+                        ✨ 新增鳴蟲樂手
+                    </h4>
+                    <button onclick="closeMusicianEditor()" class="text-xs text-gray-500 hover:text-ink font-bold px-2 py-1 rounded-lg hover:bg-gray-100">
+                        <i class="fa-solid fa-xmark"></i> 取消
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+                    <!-- 圖示預覽與上傳 -->
+                    <div class="sm:col-span-4 flex flex-col items-center gap-2 bg-cream p-3 rounded-xl border-2 border-dashed border-gray-300">
+                        <div id="editor-icon-preview" class="w-20 h-20 flex items-center justify-center bg-white rounded-xl border-2 border-ink overflow-hidden p-1.5">
+                            <span class="text-3xl text-gray-300"><i class="fa-solid fa-bug"></i></span>
+                        </div>
+                        <label class="bg-pastelBlue hover:bg-sky-200 text-ink font-bold py-1 px-3 rounded-lg border-2 border-ink text-xs cursor-pointer transition-all active:scale-95 flex items-center gap-1">
+                            <i class="fa-solid fa-image"></i> 上傳／換圖示
+                            <input type="file" id="editor-icon-input" accept="image/*" class="hidden" onchange="handleEditorIconUpload(event)">
+                        </label>
+                    </div>
+
+                    <!-- 名稱與音效設定 -->
+                    <div class="sm:col-span-8 flex flex-col gap-2.5">
+                        <div>
+                            <label class="text-xs font-bold text-gray-600 block mb-1">樂手名稱：</label>
+                            <input type="text" id="editor-name-input" placeholder="例如：金鐘兒、紡織娘" class="w-full border-2 border-ink rounded-xl px-3 py-1.5 text-sm font-bold outline-none focus:border-forestGreen">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <div>
+                                <label class="text-xs font-bold text-gray-600 block mb-1">預設擬聲音效：</label>
+                                <select id="editor-default-sound" class="w-full border-2 border-ink rounded-xl px-2.5 py-1.5 text-xs font-bold bg-white outline-none focus:border-forestGreen">
+                                    <option value="cricket">🦗 蟋蟀（唧唧三連音）</option>
+                                    <option value="cicada">🪰 夏蟬（高音共鳴）</option>
+                                    <option value="katydid">🌿 螽斯（清脆雙音）</option>
+                                    <option value="mole">🥁 螻蛄（低沉鼓聲）</option>
+                                    <option value="note">🎵 清脆樂團音符</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-gray-600 block mb-1">自訂 MP3 音效（選填）：</label>
+                                <div class="flex items-center gap-1.5">
+                                    <label class="flex-grow bg-pastelYellow hover:bg-amber-200 text-ink font-bold py-1.5 px-2.5 rounded-xl border-2 border-ink text-xs cursor-pointer text-center truncate transition-all">
+                                        <i class="fa-solid fa-upload mr-1"></i> 選擇 MP3
+                                        <input type="file" id="editor-sound-input" accept=".mp3,audio/mpeg,audio/*" class="hidden" onchange="handleEditorSoundUpload(event)">
+                                    </label>
+                                    <button type="button" onclick="previewEditorSound()" class="bg-pastelBlue hover:bg-sky-200 text-ink font-bold py-1.5 px-2.5 rounded-xl border-2 border-ink text-xs" title="試聽">
+                                        <i class="fa-solid fa-play"></i>
+                                    </button>
+                                    <button type="button" id="btn-clear-editor-sound" onclick="clearEditorSound()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold py-1.5 px-2 rounded-xl border border-rose-700 text-xs hidden" title="清除 MP3">
+                                        <i class="fa-solid fa-xmark"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <p id="editor-sound-status" class="text-[11px] font-bold text-gray-500 truncate">目前音效：使用上方預設擬聲</p>
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-1">
+                    <button onclick="closeMusicianEditor()" class="bg-gray-100 hover:bg-gray-200 text-ink font-bold py-2 px-4 rounded-xl border-2 border-ink text-xs">取消</button>
+                    <button onclick="saveMusicianEditor()" class="bg-forestGreen hover:bg-green-700 text-white font-bold py-2 px-5 rounded-xl border-2 border-ink shadow-cartoon-sm text-xs flex items-center gap-1.5 active:translate-y-0.5">
+                        <i class="fa-solid fa-check"></i> <span id="editor-save-btn-text">確認新增</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 隱藏的快速 MP3 上傳欄位 -->
+            <input type="file" id="sound-upload-input" accept=".mp3,audio/mpeg,audio/*" class="hidden" onchange="handleSoundFileUpload(event)">
+
+            <!-- 音效與樂手清單捲動區 -->
+            <div id="sound-manager-list" class="flex-grow overflow-y-auto space-y-2.5 pr-1">
+                <!-- 由 JS 動態生成各元素音效設定列 -->
+            </div>
+
+            <button onclick="stopAllAudio(); toggleModal('sound-modal')" class="w-full bg-forestGreen hover:bg-green-700 text-white font-bold py-3 rounded-2xl hand-drawn-border shadow-cartoon-sm transition-colors">
+                完成設定
+            </button>
+        </div>
+    </div>
+
+    <!-- 3. 自訂氣泡訊息 (Toast) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-pastelYellow hand-drawn-border py-3 px-6 rounded-2xl shadow-cartoon-lg z-50 flex items-center gap-3 transition-all duration-300 opacity-0 pointer-events-none">
+        <span id="toast-icon" class="text-xl">🎵</span>
+        <span id="toast-text" class="font-bold text-sm">操作成功！</span>
+    </div>
+
+    <!-- ================= 系統與邏輯 JavaScript ================= -->
+    <script>
+        // --- 0. 展覽現場內建 Google Apps Script 預設網址 ---
+        const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbxKFm3gOgborrgZUu8xGsM2CspuI77XjNFwf1wMJkEOkhCdcUvjP-6RRg-_jxdm5_MRVw/exec';
+
+        // --- 1. 鳴蟲特展手繪白邊貼紙資料庫 (獨立 SVG ID 避免碰撞) ---
+        const STICKERS_DATABASE = {
+            insects: [
+                {
+                    id: 'i1', name: '小提琴蟋蟀', type: 'svg', sound: 'cricket',
+                    content: `<svg viewBox="0 0 130 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <g id="cricket-artwork">
+                                <path d="M 38 56 C 22 36, 12 24, 20 16" stroke="#332D2D" stroke-width="3" stroke-linecap="round" fill="none"/>
+                                <path d="M 46 52 C 36 28, 34 16, 48 14" stroke="#332D2D" stroke-width="3" stroke-linecap="round" fill="none"/>
+                                <path d="M 76 74 L 98 44 L 112 86" stroke="#5D4037" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                                <path d="M 76 74 L 98 44 L 112 86" stroke="#332D2D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                                <path d="M 48 84 L 38 102 M 62 84 L 58 104" stroke="#332D2D" stroke-width="3.5" stroke-linecap="round"/>
+                                <ellipse cx="76" cy="76" rx="28" ry="18" transform="rotate(-12 76 76)" fill="#8D6E63" stroke="#332D2D" stroke-width="3.5"/>
+                                <path d="M 58 68 C 72 58, 92 60, 102 72 C 88 78, 70 78, 58 68 Z" fill="#A1887F" stroke="#332D2D" stroke-width="2.5"/>
+                                <circle cx="44" cy="70" r="18" fill="#6D4C41" stroke="#332D2D" stroke-width="3.5"/>
+                                <circle cx="38" cy="66" r="3.5" fill="#FFFFFF"/>
+                                <circle cx="37" cy="66" r="1.8" fill="#332D2D"/>
+                                <path d="M 34 76 Q 40 81 46 76" stroke="#FFE0B2" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                                <text x="86" y="34" font-size="22" fill="#F59E0B" font-weight="bold">♪</text>
+                            </g>
+                        </defs>
+                        <g filter="drop-shadow(4px 4px 0px rgba(51,45,45,0.75))">
+                            <use href="#cricket-artwork" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
+                            <use href="#cricket-artwork"/>
+                        </g>
+                    </svg>`
+                },
+                {
+                    id: 'i2', name: '高音歌唱家・蟬', type: 'svg', sound: 'cicada',
+                    content: `<svg viewBox="0 0 130 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="cicadaWingGrad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.92"/>
+                                <stop offset="100%" stop-color="#7DD3FC" stop-opacity="0.75"/>
+                            </linearGradient>
+                            <g id="cicada-artwork">
+                                <path d="M 58 50 C 26 42, 14 78, 34 108 C 46 104, 58 88, 62 66 Z" fill="url(#cicadaWingGrad)" stroke="#332D2D" stroke-width="3" stroke-linejoin="round"/>
+                                <path d="M 72 50 C 104 42, 116 78, 96 108 C 84 104, 72 88, 68 66 Z" fill="url(#cicadaWingGrad)" stroke="#332D2D" stroke-width="3" stroke-linejoin="round"/>
+                                <path d="M 52 60 L 32 94 M 48 68 L 28 78 M 78 60 L 98 94 M 82 68 L 102 78" stroke="#0284C7" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                                <ellipse cx="65" cy="74" rx="17" ry="28" fill="#5D4037" stroke="#332D2D" stroke-width="3.5"/>
+                                <path d="M 52 74 Q 65 78 78 74 M 53 84 Q 65 88 77 84" stroke="#A1887F" stroke-width="2.5" fill="none"/>
+                                <rect x="44" y="34" width="42" height="22" rx="11" fill="#4CAF50" stroke="#332D2D" stroke-width="3.5"/>
+                                <circle cx="44" cy="44" r="8" fill="#F59E0B" stroke="#332D2D" stroke-width="3"/>
+                                <circle cx="86" cy="44" r="8" fill="#F59E0B" stroke="#332D2D" stroke-width="3"/>
+                                <circle cx="43" cy="42" r="2.5" fill="#332D2D"/>
+                                <circle cx="85" cy="42" r="2.5" fill="#332D2D"/>
+                                <path d="M 59 46 Q 65 51 71 46" stroke="#332D2D" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                            </g>
+                        </defs>
+                        <g filter="drop-shadow(4px 4px 0px rgba(51,45,45,0.75))">
+                            <use href="#cicada-artwork" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
+                            <use href="#cicada-artwork"/>
+                        </g>
+                    </svg>`
+                },
+                {
+                    id: 'i3', name: '綠衣樂手・螽斯', type: 'svg', sound: 'katydid',
+                    content: `<svg viewBox="0 0 130 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="katydidGrad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#81C784"/><stop offset="100%" stop-color="#2E7D32"/>
+                            </linearGradient>
+                            <g id="katydid-artwork">
+                                <path d="M 34 56 C 14 26, 36 10, 68 18" stroke="#2E7D32" stroke-width="3" stroke-linecap="round" fill="none"/>
+                                <path d="M 40 52 C 26 22, 54 14, 86 24" stroke="#4CAF50" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                                <path d="M 74 74 L 96 42 L 114 94" stroke="#2E7D32" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                                <path d="M 46 82 L 36 100 M 60 84 L 58 102" stroke="#2E7D32" stroke-width="3.5" stroke-linecap="round"/>
+                                <path d="M 46 66 C 62 42, 98 46, 108 76 C 92 94, 62 94, 46 66 Z" fill="url(#katydidGrad)" stroke="#332D2D" stroke-width="3.5" stroke-linejoin="round"/>
+                                <path d="M 56 68 Q 78 60 98 74" stroke="#C8E6C9" stroke-width="3" stroke-linecap="round" fill="none"/>
+                                <ellipse cx="42" cy="68" rx="14" ry="17" transform="rotate(-15 42 68)" fill="#66BB6A" stroke="#332D2D" stroke-width="3.5"/>
+                                <circle cx="37" cy="63" r="3.5" fill="#332D2D"/>
+                                <circle cx="36" cy="62" r="1.2" fill="#FFFFFF"/>
+                                <path d="M 34 73 Q 39 78 44 73" stroke="#332D2D" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                            </g>
+                        </defs>
+                        <g filter="drop-shadow(4px 4px 0px rgba(51,45,45,0.75))">
+                            <use href="#katydid-artwork" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
+                            <use href="#katydid-artwork"/>
+                        </g>
+                    </svg>`
+                },
+                {
+                    id: 'i4', name: '低音鼓手・螻蛄', type: 'svg', sound: 'mole',
+                    content: `<svg viewBox="0 0 130 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <g id="mole-artwork">
+                                <path d="M 98 78 L 116 70 M 98 84 L 114 92" stroke="#332D2D" stroke-width="3" stroke-linecap="round"/>
+                                <ellipse cx="78" cy="78" rx="28" ry="18" fill="#B68D65" stroke="#332D2D" stroke-width="3.5"/>
+                                <path d="M 60 66 Q 78 60 94 70" stroke="#D7B899" stroke-width="4" stroke-linecap="round" fill="none"/>
+                                <ellipse cx="48" cy="70" rx="20" ry="18" fill="#9C6F44" stroke="#332D2D" stroke-width="3.5"/>
+                                <path d="M 38 82 L 24 96 L 32 100 L 38 94 L 42 100 L 48 90 Z" fill="#D7B899" stroke="#332D2D" stroke-width="3" stroke-linejoin="round"/>
+                                <circle cx="28" cy="68" r="11" fill="#8D5B34" stroke="#332D2D" stroke-width="3"/>
+                                <circle cx="25" cy="65" r="2.8" fill="#332D2D"/>
+                                <path d="M 20 62 L 12 52 M 24 58 L 22 46" stroke="#332D2D" stroke-width="2.5" stroke-linecap="round"/>
+                                <circle cx="65" cy="40" r="10" fill="#FDE68A" stroke="#332D2D" stroke-width="2.5"/>
+                                <text x="58" y="45" font-size="13" fill="#332D2D" font-weight="bold">♫</text>
+                            </g>
+                        </defs>
+                        <g filter="drop-shadow(4px 4px 0px rgba(51,45,45,0.75))">
+                            <use href="#mole-artwork" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
+                            <use href="#mole-artwork"/>
+                        </g>
+                    </svg>`
+                },
+                {
+                    id: 'i5', name: '節奏大師・蝗蟲', type: 'svg', sound: 'katydid',
+                    content: `<svg viewBox="0 0 130 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <g id="hopper-artwork">
+                                <path d="M 32 54 L 18 42 M 38 50 L 30 34" stroke="#332D2D" stroke-width="3" stroke-linecap="round"/>
+                                <ellipse cx="74" cy="76" rx="32" ry="14" transform="rotate(-8 74 76)" fill="#9CCC65" stroke="#332D2D" stroke-width="3.5"/>
+                                <path d="M 52 72 Q 74 66 96 72" stroke="#558B2F" stroke-width="3" stroke-linecap="round" fill="none"/>
+                                <path d="M 68 74 L 88 40 L 106 96" stroke="#7CB342" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                                <path d="M 68 74 L 88 40 L 106 96" stroke="#332D2D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                                <ellipse cx="38" cy="68" rx="14" ry="18" fill="#8BC34A" stroke="#332D2D" stroke-width="3.5"/>
+                                <ellipse cx="34" cy="62" rx="4" ry="6" fill="#332D2D"/>
+                                <circle cx="33" cy="60" r="1.5" fill="#FFFFFF"/>
+                                <path d="M 30 76 Q 36 80 42 76" stroke="#332D2D" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                            </g>
+                        </defs>
+                        <g filter="drop-shadow(4px 4px 0px rgba(51,45,45,0.75))">
+                            <use href="#hopper-artwork" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
+                            <use href="#hopper-artwork"/>
+                        </g>
+                    </svg>`
+                },
+                {
+                    id: 'i6', name: '生態放大鏡', type: 'svg', sound: 'note',
+                    content: `<svg viewBox="0 0 130 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <g id="magnifier-artwork">
+                                <path d="M 78 78 L 108 108" stroke="#8B5A2B" stroke-width="14" stroke-linecap="round"/>
+                                <path d="M 78 78 L 108 108" stroke="#332D2D" stroke-width="3.5" stroke-linecap="round"/>
+                                <circle cx="54" cy="54" r="32" fill="#E0F2FE" stroke="#F59E0B" stroke-width="8"/>
+                                <circle cx="54" cy="54" r="36" stroke="#332D2D" stroke-width="3.5"/>
+                                <circle cx="54" cy="54" r="28" stroke="#332D2D" stroke-width="2.5"/>
+                                <path d="M 36 42 Q 42 32 54 32" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none"/>
+                                <circle cx="56" cy="56" r="10" fill="#E11D48" stroke="#332D2D" stroke-width="2.5"/>
+                                <path d="M 56 46 L 56 66" stroke="#332D2D" stroke-width="2"/>
+                                <circle cx="52" cy="54" r="2" fill="#332D2D"/>
+                                <circle cx="60" cy="58" r="2" fill="#332D2D"/>
+                            </g>
+                        </defs>
+                        <g filter="drop-shadow(4px 4px 0px rgba(51,45,45,0.75))">
+                            <use href="#magnifier-artwork" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
+                            <use href="#magnifier-artwork"/>
+                        </g>
+                    </svg>`
+                }
+            ],
+            music: [
+                {
+                    id: 'm1', name: '跳動音符', type: 'svg', sound: 'note',
+                    content: `<svg viewBox="0 0 130 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <g id="notes-artwork">
+                                <path d="M 48 92 L 48 34 L 98 22 L 98 80" stroke="#332D2D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                                <path d="M 48 34 L 98 22 L 98 36 L 48 48 Z" fill="#F59E0B" stroke="#332D2D" stroke-width="3"/>
+                                <ellipse cx="38" cy="94" rx="15" ry="11" transform="rotate(-18 38 94)" fill="#F59E0B" stroke="#332D2D" stroke-width="3.5"/>
+                                <ellipse cx="88" cy="82" rx="15" ry="11" transform="rotate(-18 88 82)" fill="#4CAF50" stroke="#332D2D" stroke-width="3.5"/>
+                                <circle cx="24" cy="40" r="5" fill="#0284C7"/>
+                                <circle cx="110" cy="48" r="4" fill="#E11D48"/>
+                            </g>
+                        </defs>
+                        <g filter="drop-shadow(4px 4px 0px rgba(51,45,45,0.75))">
+                            <use href="#notes-artwork" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+                            <use href="#notes-artwork"/>
+                        </g>
+                    </svg>`
+                },
+                {
+                    id: 'm2', name: '唧唧聲波', type: 'svg', sound: 'cricket',
+                    content: `<svg viewBox="0 0 130 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <g id="wave-artwork">
+                                <rect x="16" y="34" width="98" height="62" rx="20" fill="#FFF4D0" stroke="#332D2D" stroke-width="3.5"/>
+                                <path d="M 40 96 L 32 112 L 56 96" fill="#FFF4D0" stroke="#332D2D" stroke-width="3.5" stroke-linejoin="round"/>
+                                <path d="M 32 65 L 32 65 M 44 52 L 44 78 M 56 44 L 56 86 M 68 54 L 68 76 M 80 46 L 80 84 M 92 56 L 92 74" stroke="#2E7D32" stroke-width="6" stroke-linecap="round"/>
+                            </g>
+                        </defs>
+                        <g filter="drop-shadow(4px 4px 0px rgba(51,45,45,0.75))">
+                            <use href="#wave-artwork" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
+                            <use href="#wave-artwork"/>
+                        </g>
+                    </svg>`
+                },
+                {
+                    id: 'm3', name: '青翠嫩葉', type: 'svg', sound: 'note',
+                    content: `<svg viewBox="0 0 130 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#81C784"/><stop offset="100%" stop-color="#2E7D32"/>
+                            </linearGradient>
+                            <g id="leaf-artwork">
+                                <path d="M 24 106 C 24 46, 62 20, 108 22 C 106 72, 76 106, 24 106 Z" fill="url(#leafGrad)" stroke="#332D2D" stroke-width="3.5" stroke-linejoin="round"/>
+                                <path d="M 18 112 C 42 88, 68 62, 96 34" stroke="#332D2D" stroke-width="3.5" stroke-linecap="round"/>
+                                <path d="M 52 78 L 48 56 M 70 60 L 66 42 M 64 66 L 84 68" stroke="#C8E6C9" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="46" cy="48" r="7" fill="#7DD3FC" stroke="#332D2D" stroke-width="2.5"/>
+                                <circle cx="44" cy="46" r="2" fill="#FFFFFF"/>
+                            </g>
+                        </defs>
+                        <g filter="drop-shadow(4px 4px 0px rgba(51,45,45,0.75))">
+                            <use href="#leaf-artwork" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
+                            <use href="#leaf-artwork"/>
+                        </g>
+                    </svg>`
+                },
+                {
+                    id: 'm4', name: '古風竹籠', type: 'svg', sound: 'note',
+                    content: `<svg viewBox="0 0 130 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <g id="cage-artwork">
+                                <path d="M 65 14 C 73 14, 73 26, 65 26 C 57 26, 57 14, 65 14 Z" stroke="#8B5A2B" stroke-width="4" fill="none"/>
+                                <path d="M 32 62 C 32 32, 98 32, 98 62 L 98 98 C 98 106, 90 110, 65 110 C 40 110, 32 106, 32 98 Z" fill="#FEF3C7" stroke="#332D2D" stroke-width="3.5"/>
+                                <path d="M 48 38 L 48 108 M 65 34 L 65 110 M 82 38 L 82 108" stroke="#B45309" stroke-width="3.5"/>
+                                <rect x="28" y="92" width="74" height="14" rx="5" fill="#D97706" stroke="#332D2D" stroke-width="3"/>
+                                <path d="M 32 60 L 98 60" stroke="#D97706" stroke-width="4"/>
+                            </g>
+                        </defs>
+                        <g filter="drop-shadow(4px 4px 0px rgba(51,45,45,0.75))">
+                            <use href="#cage-artwork" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
+                            <use href="#cage-artwork"/>
+                        </g>
+                    </svg>`
+                },
+                {
+                    id: 'm5', name: '樂團指揮棒', type: 'svg', sound: 'note',
+                    content: `<svg viewBox="0 0 130 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <g id="baton-artwork">
+                                <path d="M 24 106 L 94 36" stroke="#332D2D" stroke-width="8" stroke-linecap="round"/>
+                                <path d="M 24 106 L 44 86" stroke="#D97706" stroke-width="12" stroke-linecap="round"/>
+                                <path d="M 44 86 L 94 36" stroke="#FDFBF7" stroke-width="4" stroke-linecap="round"/>
+                                <path d="M 96 16 L 100 26 L 110 30 L 100 34 L 96 44 L 92 34 L 82 30 L 92 26 Z" fill="#F59E0B" stroke="#332D2D" stroke-width="2.5" stroke-linejoin="round"/>
+                                <circle cx="72" cy="24" r="4" fill="#4CAF50"/>
+                                <circle cx="108" cy="54" r="4" fill="#0284C7"/>
+                            </g>
+                        </defs>
+                        <g filter="drop-shadow(4px 4px 0px rgba(51,45,45,0.75))">
+                            <use href="#baton-artwork" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
+                            <use href="#baton-artwork"/>
+                        </g>
+                    </svg>`
+                },
+                {
+                    id: 'm6', name: '花叢草地', type: 'svg', sound: 'note',
+                    content: `<svg viewBox="0 0 130 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <g id="grass-artwork">
+                                <path d="M 20 104 Q 26 62 42 52 Q 36 80 46 104 Z" fill="#4CAF50" stroke="#332D2D" stroke-width="3" stroke-linejoin="round"/>
+                                <path d="M 44 104 Q 62 44 78 36 Q 68 74 74 104 Z" fill="#2E7D32" stroke="#332D2D" stroke-width="3" stroke-linejoin="round"/>
+                                <path d="M 72 104 Q 94 56 112 52 Q 98 84 104 104 Z" fill="#66BB6A" stroke="#332D2D" stroke-width="3" stroke-linejoin="round"/>
+                                <circle cx="42" cy="52" r="10" fill="#FDE68A" stroke="#332D2D" stroke-width="2.5"/>
+                                <circle cx="42" cy="52" r="4" fill="#F59E0B"/>
+                                <circle cx="96" cy="64" r="9" fill="#FFD6EC" stroke="#332D2D" stroke-width="2.5"/>
+                                <circle cx="96" cy="64" r="3.5" fill="#E11D48"/>
+                            </g>
+                        </defs>
+                        <g filter="drop-shadow(4px 4px 0px rgba(51,45,45,0.75))">
+                            <use href="#grass-artwork" stroke="#FFFFFF" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
+                            <use href="#grass-artwork"/>
+                        </g>
+                    </svg>`
+                }
+            ],
+            emoji: [
+                { id: 'e1', name: '蟋蟀', type: 'emoji', content: '🦗' },
+                { id: 'e2', name: '甲蟲', type: 'emoji', content: '🪲' },
+                { id: 'e3', name: '瓢蟲', type: 'emoji', content: '🐞' },
+                { id: 'e4', name: '蝴蝶', type: 'emoji', content: '🦋' },
+                { id: 'e5', name: '音符', type: 'emoji', content: '🎵' },
+                { id: 'e6', name: '樂譜', type: 'emoji', content: '🎼' },
+                { id: 'e7', name: '嫩葉', type: 'emoji', content: '🌿' },
+                { id: 'e8', name: '放大鏡', type: 'emoji', content: '🔍' }
+            ],
+            custom: []
+        };
+
+        // --- 2. 全局狀態變數 ---
+        let currentCategory = 'insects';
+        let activeStream = null;
+        let useFrontCamera = true;
+        let activeStickerElement = null;
+        let stickerCount = 0;
+        let isDragging = false;
+        let isTransforming = false;
+        let currentRatio = '4:3';
+        let activeFilter = 'none';
+        let controlMode = 'sticker';
+        let notesEnabled = true;
+
+        // 觸控與拖曳計算
+        let startX, startY;
+        let startLeft, startTop;
+        let startAngle = 0;
+
+        // 手繪塗鴉狀態變數
+        let isDrawing = false;
+        let brushColor = '#2E7D32';
+        let brushSize = 8;
+        let isEraser = false;
+        let doodleHistory = [];
+
+        // 自訂 MP3 音效庫（以 sticker.id 為 key）
+        const CUSTOM_SOUNDS = {};
+        const ORIGINAL_STICKERS_BACKUP = {};
+        let currentAudioPlayer = null;
+        let activeOscillators = [];
+        let pendingSoundStickerId = null;
+
+        // 樂手新增／編輯表單暫存狀態
+        let editingStickerId = null;
+        let editorTempIconDataUrl = null;
+        let editorTempSoundObj = null;
+
+        // 備份內建貼紙原始資料以便還原
+        ['insects', 'music'].forEach(cat => {
+            STICKERS_DATABASE[cat].forEach(s => {
+                ORIGINAL_STICKERS_BACKUP[s.id] = {
+                    name: s.name,
+                    type: s.type,
+                    content: s.content,
+                    sound: s.sound
+                };
+            });
+        });
+
+        // 音效合成器 (加入鳴蟲擬聲特效)
+        let audioCtx = null;
+        function playTone(freq, type, duration, delay = 0, vol = 0.1) {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+                gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                activeOscillators.push(osc);
+                osc.onended = () => {
+                    activeOscillators = activeOscillators.filter(item => item !== osc);
+                };
+                osc.start(audioCtx.currentTime + delay);
+                osc.stop(audioCtx.currentTime + delay + duration);
+            } catch (e) {
+                console.warn("音訊尚未解鎖：", e);
+            }
+        }
+
+        function playInsectSound(kind) {
+            if (kind === 'cricket') {
+                playTone(1350, 'sine', 0.05, 0, 0.08);
+                playTone(1420, 'sine', 0.05, 0.06, 0.08);
+                playTone(1380, 'sine', 0.06, 0.12, 0.08);
+            } else if (kind === 'cicada') {
+                playTone(1650, 'triangle', 0.16, 0, 0.06);
+                playTone(1720, 'sine', 0.14, 0.05, 0.05);
+            } else if (kind === 'katydid') {
+                playTone(1100, 'triangle', 0.06, 0, 0.08);
+                playTone(1320, 'triangle', 0.07, 0.07, 0.08);
+            } else if (kind === 'mole') {
+                playTone(320, 'sine', 0.12, 0, 0.11);
+                playTone(280, 'sine', 0.12, 0.09, 0.11);
+            } else {
+                playPopSound();
+            }
+        }
+
+        function playPopSound() {
+            playTone(523.25, 'sine', 0.1);
+            playTone(659.25, 'sine', 0.1, 0.05);
+        }
+
+        function playShutterSound() {
+            playTone(784, 'triangle', 0.1);
+            playTone(659, 'sine', 0.1, 0.06);
+            playTone(1046, 'sine', 0.18, 0.12);
+        }
+
+        // --- 自訂 MP3 音效播放與樂手管理 ---
+        function findStickerById(id) {
+            if (!id) return null;
+            for (const cat of ['insects', 'music', 'emoji', 'custom']) {
+                const found = STICKERS_DATABASE[cat].find(s => s.id === id);
+                if (found) return found;
+            }
+            return null;
+        }
+
+        function updateAudioPlayingUI(isPlaying) {
+            const btn = document.getElementById('btn-stop-audio');
+            const label = document.getElementById('stop-audio-text');
+            if (!btn || !label) return;
+            if (isPlaying) {
+                btn.classList.remove('bg-rose-100', 'text-rose-800');
+                btn.classList.add('bg-rose-500', 'text-white', 'animate-pulse');
+                label.innerText = '停止播放中...';
+            } else {
+                btn.classList.remove('bg-rose-500', 'text-white', 'animate-pulse');
+                btn.classList.add('bg-rose-100', 'text-rose-800');
+                label.innerText = '停止音效';
+            }
+        }
+
+        function stopCustomAudio() {
+            if (currentAudioPlayer) {
+                currentAudioPlayer.pause();
+                currentAudioPlayer.currentTime = 0;
+                currentAudioPlayer = null;
+            }
+            updateAudioPlayingUI(false);
+        }
+
+        function stopAllAudio(showFeedback = false) {
+            stopCustomAudio();
+            activeOscillators.forEach(osc => {
+                try { osc.stop(); } catch (e) {}
+            });
+            activeOscillators = [];
+            if (showFeedback) {
+                showToast("🔇 已停止所有音效播放", "🔇");
+            }
+        }
+
+        function playStickerSound(stickerOrId) {
+            const sticker = typeof stickerOrId === 'string' ? findStickerById(stickerOrId) : stickerOrId;
+            stopAllAudio(false);
+
+            if (sticker && sticker.id && CUSTOM_SOUNDS[sticker.id]) {
+                try {
+                    const audio = new Audio(CUSTOM_SOUNDS[sticker.id].url);
+                    currentAudioPlayer = audio;
+                    updateAudioPlayingUI(true);
+                    audio.onended = () => {
+                        if (currentAudioPlayer === audio) {
+                            currentAudioPlayer = null;
+                            updateAudioPlayingUI(false);
+                        }
+                    };
+                    audio.onerror = () => {
+                        if (currentAudioPlayer === audio) {
+                            currentAudioPlayer = null;
+                            updateAudioPlayingUI(false);
+                        }
+                    };
+                    audio.play().catch(err => {
+                        console.warn("無法播放自訂音效：", err);
+                        updateAudioPlayingUI(false);
+                        showToast("⚠️ 音檔播放受阻，請再點擊一次試試");
+                    });
+                    return;
+                } catch (err) {
+                    console.warn("音效初始化錯誤：", err);
+                    updateAudioPlayingUI(false);
+                }
+            }
+
+            if (sticker && sticker.sound) {
+                playInsectSound(sticker.sound);
+            } else {
+                playPopSound();
+            }
+        }
+
+        function openSoundModal() {
+            closeMusicianEditor();
+            renderSoundManagerList();
+            toggleModal('sound-modal');
+        }
+
+        // --- 新增／修改鳴蟲樂手編輯器邏輯 ---
+        function openMusicianEditor(stickerId = null) {
+            editingStickerId = stickerId;
+            editorTempIconDataUrl = null;
+            editorTempSoundObj = null;
+
+            const form = document.getElementById('musician-editor-form');
+            const title = document.getElementById('editor-form-title');
+            const saveBtnText = document.getElementById('editor-save-btn-text');
+            const nameInput = document.getElementById('editor-name-input');
+            const defaultSoundSelect = document.getElementById('editor-default-sound');
+            const previewEl = document.getElementById('editor-icon-preview');
+            const soundStatus = document.getElementById('editor-sound-status');
+            const clearSoundBtn = document.getElementById('btn-clear-editor-sound');
+
+            document.getElementById('editor-icon-input').value = '';
+            document.getElementById('editor-sound-input').value = '';
+
+            if (stickerId) {
+                const sticker = findStickerById(stickerId);
+                if (!sticker) return;
+                title.innerHTML = `✏️ 修改樂手／元素：${sticker.name}`;
+                saveBtnText.innerText = '儲存修改';
+                nameInput.value = sticker.name;
+                defaultSoundSelect.value = sticker.sound || 'note';
+
+                if (sticker.type === 'svg') {
+                    previewEl.innerHTML = `<div class="w-full h-full flex items-center justify-center">${sticker.content}</div>`;
+                } else if (sticker.type === 'image') {
+                    previewEl.innerHTML = `<img src="${sticker.content}" class="max-w-full max-h-full object-contain" alt="${sticker.name}">`;
+                } else {
+                    previewEl.innerHTML = `<span class="text-4xl">${sticker.content}</span>`;
+                }
+
+                if (CUSTOM_SOUNDS[sticker.id]) {
+                    soundStatus.innerText = `目前自訂 MP3：🎵 ${CUSTOM_SOUNDS[sticker.id].name}`;
+                    clearSoundBtn.classList.remove('hidden');
+                } else {
+                    soundStatus.innerText = '目前音效：使用上方預設擬聲';
+                    clearSoundBtn.classList.add('hidden');
+                }
+            } else {
+                title.innerHTML = `✨ 新增鳴蟲樂手`;
+                saveBtnText.innerText = '確認新增';
+                nameInput.value = '';
+                defaultSoundSelect.value = 'cricket';
+                previewEl.innerHTML = `<span class="text-3xl text-gray-300"><i class="fa-solid fa-bug"></i></span>`;
+                soundStatus.innerText = '目前音效：使用上方預設擬聲（可上傳 MP3）';
+                clearSoundBtn.classList.add('hidden');
+            }
+
+            form.classList.remove('hidden');
+            form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function closeMusicianEditor() {
+            const form = document.getElementById('musician-editor-form');
+            if (form) form.classList.add('hidden');
+            if (editorTempSoundObj && editorTempSoundObj.url) {
+                URL.revokeObjectURL(editorTempSoundObj.url);
+            }
+            editingStickerId = null;
+            editorTempIconDataUrl = null;
+            editorTempSoundObj = null;
+        }
+
+        function handleEditorIconUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            if (!file.type.startsWith('image/')) {
+                showToast("❌ 請選擇圖片格式檔案（PNG, JPG, WEBP, SVG）", "⚠️");
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                editorTempIconDataUrl = e.target.result;
+                const previewEl = document.getElementById('editor-icon-preview');
+                previewEl.innerHTML = `<img src="${editorTempIconDataUrl}" class="max-w-full max-h-full object-contain" alt="preview">`;
+                showToast("🖼️ 已載入新圖示預覽！", "🖼️");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleEditorSoundUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const isAudio = file.type.startsWith('audio/') || file.name.toLowerCase().endsWith('.mp3');
+            if (!isAudio) {
+                showToast("❌ 請選擇 MP3 或音訊格式檔案！", "⚠️");
+                return;
+            }
+            if (editorTempSoundObj && editorTempSoundObj.url) {
+                URL.revokeObjectURL(editorTempSoundObj.url);
+            }
+            editorTempSoundObj = {
+                url: URL.createObjectURL(file),
+                name: file.name
+            };
+            document.getElementById('editor-sound-status').innerText = `即將套用 MP3：🎵 ${file.name}`;
+            document.getElementById('btn-clear-editor-sound').classList.remove('hidden');
+            previewEditorSound();
+        }
+
+        function clearEditorSound() {
+            stopAllAudio(false);
+            if (editorTempSoundObj && editorTempSoundObj.url) {
+                URL.revokeObjectURL(editorTempSoundObj.url);
+            }
+            editorTempSoundObj = 'CLEARED';
+            document.getElementById('editor-sound-input').value = '';
+            document.getElementById('editor-sound-status').innerText = '目前音效：使用上方預設擬聲';
+            document.getElementById('btn-clear-editor-sound').classList.add('hidden');
+        }
+
+        function previewEditorSound() {
+            stopAllAudio(false);
+            if (editorTempSoundObj && editorTempSoundObj !== 'CLEARED') {
+                const audio = new Audio(editorTempSoundObj.url);
+                currentAudioPlayer = audio;
+                updateAudioPlayingUI(true);
+                audio.onended = () => {
+                    if (currentAudioPlayer === audio) {
+                        currentAudioPlayer = null;
+                        updateAudioPlayingUI(false);
+                    }
+                };
+                audio.play().catch(() => updateAudioPlayingUI(false));
+                return;
+            }
+            if (editingStickerId && editorTempSoundObj !== 'CLEARED' && CUSTOM_SOUNDS[editingStickerId]) {
+                playStickerSound(editingStickerId);
+                return;
+            }
+            const defaultSound = document.getElementById('editor-default-sound').value;
+            playInsectSound(defaultSound);
+        }
+
+        function saveMusicianEditor() {
+            const name = document.getElementById('editor-name-input').value.trim();
+            const defaultSound = document.getElementById('editor-default-sound').value;
+
+            if (!name) {
+                showToast("⚠️ 請輸入鳴蟲樂手名稱喔！", "📝");
+                playTone(200, 'sawtooth', 0.1);
+                return;
+            }
+
+            if (editingStickerId) {
+                const sticker = findStickerById(editingStickerId);
+                if (!sticker) return;
+
+                sticker.name = name;
+                sticker.sound = defaultSound;
+                if (editorTempIconDataUrl) {
+                    sticker.type = 'image';
+                    sticker.content = editorTempIconDataUrl;
+                }
+
+                if (editorTempSoundObj === 'CLEARED') {
+                    if (CUSTOM_SOUNDS[sticker.id]?.url) {
+                        URL.revokeObjectURL(CUSTOM_SOUNDS[sticker.id].url);
+                    }
+                    delete CUSTOM_SOUNDS[sticker.id];
+                } else if (editorTempSoundObj && editorTempSoundObj.url) {
+                    if (CUSTOM_SOUNDS[sticker.id]?.url) {
+                        URL.revokeObjectURL(CUSTOM_SOUNDS[sticker.id].url);
+                    }
+                    CUSTOM_SOUNDS[sticker.id] = {
+                        url: editorTempSoundObj.url,
+                        name: editorTempSoundObj.name
+                    };
+                    editorTempSoundObj = null;
+                }
+
+                showToast(`✅ 已更新「${sticker.name}」的圖示與音效！`, "🦗");
+            } else {
+                if (!editorTempIconDataUrl) {
+                    showToast("⚠️ 請先上傳一張鳴蟲樂手圖示圖片！", "🖼️");
+                    playTone(200, 'sawtooth', 0.1);
+                    return;
+                }
+
+                const newId = 'insect_custom_' + Date.now();
+                const newMusician = {
+                    id: newId,
+                    name: name,
+                    type: 'image',
+                    sound: defaultSound,
+                    content: editorTempIconDataUrl,
+                    isUserAdded: true
+                };
+
+                STICKERS_DATABASE.insects.push(newMusician);
+
+                if (editorTempSoundObj && editorTempSoundObj !== 'CLEARED' && editorTempSoundObj.url) {
+                    CUSTOM_SOUNDS[newId] = {
+                        url: editorTempSoundObj.url,
+                        name: editorTempSoundObj.name
+                    };
+                    editorTempSoundObj = null;
+                }
+
+                showToast(`🎉 已新增鳴蟲樂手「${name}」到樂團！`, "🎵");
+            }
+
+            closeMusicianEditor();
+            renderSoundManagerList();
+            renderStickerCategory(currentCategory);
+            playPopSound();
+        }
+
+        function deleteCustomInsect(stickerId) {
+            const idx = STICKERS_DATABASE.insects.findIndex(s => s.id === stickerId);
+            if (idx === -1) return;
+            const removed = STICKERS_DATABASE.insects.splice(idx, 1)[0];
+            if (CUSTOM_SOUNDS[stickerId]?.url) {
+                stopAllAudio(false);
+                URL.revokeObjectURL(CUSTOM_SOUNDS[stickerId].url);
+                delete CUSTOM_SOUNDS[stickerId];
+            }
+            if (editingStickerId === stickerId) {
+                closeMusicianEditor();
+            }
+            renderSoundManagerList();
+            renderStickerCategory(currentCategory);
+            showToast(`🗑️ 已刪除自訂樂手「${removed.name}」`);
+            playTone(180, 'sawtooth', 0.1);
+        }
+
+        function resetStickerAll(stickerId) {
+            const orig = ORIGINAL_STICKERS_BACKUP[stickerId];
+            const sticker = findStickerById(stickerId);
+            if (!orig || !sticker) return;
+
+            stopAllAudio(false);
+            sticker.name = orig.name;
+            sticker.type = orig.type;
+            sticker.content = orig.content;
+            sticker.sound = orig.sound;
+
+            if (CUSTOM_SOUNDS[stickerId]?.url) {
+                URL.revokeObjectURL(CUSTOM_SOUNDS[stickerId].url);
+                delete CUSTOM_SOUNDS[stickerId];
+            }
+
+            if (editingStickerId === stickerId) {
+                closeMusicianEditor();
+            }
+            renderSoundManagerList();
+            renderStickerCategory(currentCategory);
+            showToast(`↺ 已還原「${orig.name}」的預設圖示與音效`, "🎵");
+            playStickerSound(stickerId);
+        }
+
+        function renderSoundManagerList() {
+            const listEl = document.getElementById('sound-manager-list');
+            if (!listEl) return;
+            listEl.innerHTML = '';
+
+            const groups = [
+                { key: 'insects', title: '🦗 鳴蟲樂手' },
+                { key: 'music', title: '🎵 樂團與生態' },
+                { key: 'custom', title: '🎨 我的上傳貼紙' }
+            ];
+
+            groups.forEach(group => {
+                const items = STICKERS_DATABASE[group.key];
+                if (!items || items.length === 0) return;
+
+                const header = document.createElement('div');
+                header.className = "text-xs font-bold text-gray-500 pt-2 pb-1 px-1 flex items-center gap-1.5";
+                header.innerText = group.title;
+                listEl.appendChild(header);
+
+                items.forEach(sticker => {
+                    const customSound = CUSTOM_SOUNDS[sticker.id];
+                    const orig = ORIGINAL_STICKERS_BACKUP[sticker.id];
+                    const isModified = orig && (
+                        sticker.name !== orig.name ||
+                        sticker.content !== orig.content ||
+                        sticker.sound !== orig.sound ||
+                        Boolean(customSound)
+                    );
+
+                    const row = document.createElement('div');
+                    row.className = "bg-white p-2.5 rounded-2xl border-2 border-ink shadow-cartoon-sm flex flex-wrap sm:flex-nowrap items-center justify-between gap-2";
+
+                    let thumbHtml = '';
+                    if (sticker.type === 'svg') {
+                        thumbHtml = `<div class="w-10 h-10 flex-shrink-0 flex items-center justify-center">${sticker.content}</div>`;
+                    } else if (sticker.type === 'image') {
+                        thumbHtml = `<img src="${sticker.content}" class="w-10 h-10 flex-shrink-0 object-contain rounded-lg" alt="${sticker.name}">`;
+                    } else {
+                        thumbHtml = `<div class="w-10 h-10 flex-shrink-0 flex items-center justify-center text-2xl">${sticker.content}</div>`;
+                    }
+
+                    const statusBadge = customSound
+                        ? `<span class="inline-block text-[11px] bg-pastelGreen text-forestGreen font-bold px-2 py-0.5 rounded-full border border-forestGreen/40 truncate max-w-[150px]" title="${customSound.name}">🎵 ${customSound.name}</span>`
+                        : `<span class="inline-block text-[11px] bg-gray-100 text-gray-500 font-bold px-2 py-0.5 rounded-full">預設擬聲音效</span>`;
+
+                    const extraBadge = sticker.isUserAdded
+                        ? `<span class="inline-block text-[10px] bg-pastelYellow text-ink font-bold px-1.5 py-0.5 rounded-full border border-ink/30 ml-1">新增</span>`
+                        : (orig && sticker.content !== orig.content
+                            ? `<span class="inline-block text-[10px] bg-pastelBlue text-ink font-bold px-1.5 py-0.5 rounded-full border border-ink/30 ml-1">已換圖</span>`
+                            : '');
+
+                    let tailActionBtn = '';
+                    if (sticker.isUserAdded) {
+                        tailActionBtn = `<button onclick="deleteCustomInsect('${sticker.id}')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold py-1.5 px-2.5 rounded-xl border border-rose-700 text-xs transition-all active:scale-95" title="刪除此自訂樂手">
+                               <i class="fa-solid fa-trash-can"></i>
+                           </button>`;
+                    } else if (isModified) {
+                        tailActionBtn = `<button onclick="resetStickerAll('${sticker.id}')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold py-1.5 px-2.5 rounded-xl border border-rose-700 text-xs transition-all active:scale-95" title="還原預設圖示與音效">
+                               <i class="fa-solid fa-rotate-left"></i>
+                           </button>`;
+                    } else if (customSound) {
+                        tailActionBtn = `<button onclick="resetStickerSound('${sticker.id}')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold py-1.5 px-2.5 rounded-xl border border-rose-700 text-xs transition-all active:scale-95" title="還原預設音效">
+                               <i class="fa-solid fa-rotate-left"></i>
+                           </button>`;
+                    }
+
+                    row.innerHTML = `
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            ${thumbHtml}
+                            <div class="min-w-0">
+                                <div class="font-bold text-sm text-ink truncate">${sticker.name}${extraBadge}</div>
+                                <div class="mt-0.5">${statusBadge}</div>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5 ml-auto">
+                            <button onclick="playStickerSound('${sticker.id}')" class="bg-pastelBlue hover:bg-sky-200 text-ink font-bold py-1.5 px-2.5 rounded-xl border-2 border-ink text-xs flex items-center gap-1 transition-all active:scale-95" title="試聽音效">
+                                <i class="fa-solid fa-play"></i> 試聽
+                            </button>
+                            <button onclick="openMusicianEditor('${sticker.id}')" class="bg-pastelGreen hover:bg-emerald-200 text-ink font-bold py-1.5 px-2.5 rounded-xl border-2 border-ink text-xs flex items-center gap-1 transition-all active:scale-95" title="修改名稱、圖示與音效">
+                                <i class="fa-solid fa-pen"></i> 編輯
+                            </button>
+                            <button onclick="triggerSoundUpload('${sticker.id}')" class="bg-pastelYellow hover:bg-amber-200 text-ink font-bold py-1.5 px-2.5 rounded-xl border-2 border-ink text-xs flex items-center gap-1 transition-all active:scale-95" title="快速上傳替換 MP3">
+                                <i class="fa-solid fa-upload"></i> 換 MP3
+                            </button>
+                            ${tailActionBtn}
+                        </div>
+                    `;
+                    listEl.appendChild(row);
+                });
+            });
+        }
+
+        function triggerSoundUpload(stickerId) {
+            pendingSoundStickerId = stickerId;
+            const input = document.getElementById('sound-upload-input');
+            input.value = '';
+            input.click();
+        }
+
+        function handleSoundFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file || !pendingSoundStickerId) return;
+
+            const isAudio = file.type.startsWith('audio/') || file.name.toLowerCase().endsWith('.mp3');
+            if (!isAudio) {
+                showToast("❌ 請選擇 MP3 或音訊格式檔案！", "⚠️");
+                return;
+            }
+
+            if (CUSTOM_SOUNDS[pendingSoundStickerId]?.url) {
+                URL.revokeObjectURL(CUSTOM_SOUNDS[pendingSoundStickerId].url);
+            }
+
+            const objectUrl = URL.createObjectURL(file);
+            CUSTOM_SOUNDS[pendingSoundStickerId] = {
+                url: objectUrl,
+                name: file.name
+            };
+
+            const targetSticker = findStickerById(pendingSoundStickerId);
+            renderSoundManagerList();
+            renderStickerCategory(currentCategory);
+            playStickerSound(pendingSoundStickerId);
+
+            showToast(`🎵 已替換「${targetSticker ? targetSticker.name : '元素'}」音效：${file.name}`, "🔊");
+            pendingSoundStickerId = null;
+        }
+
+        function resetStickerSound(stickerId) {
+            if (CUSTOM_SOUNDS[stickerId]) {
+                stopCustomAudio();
+                URL.revokeObjectURL(CUSTOM_SOUNDS[stickerId].url);
+                delete CUSTOM_SOUNDS[stickerId];
+                renderSoundManagerList();
+                renderStickerCategory(currentCategory);
+                showToast("↺ 已還原預設擬聲音效", "🎵");
+                playStickerSound(stickerId);
+            }
+        }
+
+        // 初始化
+        window.onload = function() {
+            renderStickerCategory(currentCategory);
+            createFloatingNotes();
+            syncQRSettingsUI();
+            showToast("🦗 鳴蟲展拍貼機（展覽直連版）已就緒！", "☁️");
+
+            document.body.addEventListener('click', () => {
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+            }, { once: true });
+
+            initDrawingCanvas();
+            setupDrawingEvents();
+
+            document.getElementById('canvas-container').addEventListener('mousedown', function(e) {
+                if (controlMode === 'sticker' && (e.target.id === 'stickers-board' || e.target.id === 'fallback-bg')) {
+                    deselectAllStickers();
+                }
+            });
+
+            document.getElementById('canvas-container').addEventListener('touchstart', function(e) {
+                if (controlMode === 'sticker' && (e.target.id === 'stickers-board' || e.target.id === 'fallback-bg')) {
+                    deselectAllStickers();
+                }
+            });
+
+            window.addEventListener('resize', () => {
+                const oldHistory = [...doodleHistory];
+                initDrawingCanvas();
+                doodleHistory = oldHistory;
+                if (doodleHistory.length > 0) {
+                    restoreDoodleFromState(doodleHistory[doodleHistory.length - 1]);
+                }
+            });
+        };
+
+        // --- 飄動音符特效控制 ---
+        function createFloatingNotes() {
+            const container = document.getElementById('notes-overlay');
+            container.innerHTML = '';
+            const symbols = ['♪', '♫', '♬', '♩'];
+            const colors = ['#2E7D32', '#F59E0B', '#0284C7', '#E11D48'];
+            for (let i = 0; i < 16; i++) {
+                const span = document.createElement('span');
+                span.className = 'floating-note';
+                span.innerText = symbols[i % symbols.length];
+                span.style.color = colors[i % colors.length];
+                span.style.left = `${5 + Math.random() * 90}%`;
+                span.style.fontSize = `${16 + Math.random() * 16}px`;
+                span.style.animationDuration = `${4.5 + Math.random() * 5}s`;
+                span.style.animationDelay = `${Math.random() * 5}s`;
+                container.appendChild(span);
+            }
+        }
+
+        function toggleNotesEffect() {
+            notesEnabled = !notesEnabled;
+            const overlay = document.getElementById('notes-overlay');
+            const label = document.getElementById('notes-btn-text');
+            if (notesEnabled) {
+                overlay.classList.remove('hidden');
+                label.innerText = '音符特效：開';
+                showToast("🎵 已開啟音符飄動特效，看見自然的聲音！", "🎵");
+            } else {
+                overlay.classList.add('hidden');
+                label.innerText = '音符特效：關';
+                showToast("🌿 已關閉音符飄動特效");
+            }
+            playTone(620, 'sine', 0.08);
+        }
+
+        // --- 3. 手繪塗鴉邏輯 (含 Undo) ---
+        function initDrawingCanvas() {
+            const container = document.getElementById('canvas-container');
+            const dCanvas = document.getElementById('drawing-canvas');
+            dCanvas.width = container.clientWidth * 2;
+            dCanvas.height = container.clientHeight * 2;
+            const ctx = dCanvas.getContext('2d');
+            ctx.scale(2, 2);
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            if (doodleHistory.length === 0) {
+                doodleHistory.push(dCanvas.toDataURL());
+            }
+        }
+
+        function saveDoodleState() {
+            const dCanvas = document.getElementById('drawing-canvas');
+            doodleHistory.push(dCanvas.toDataURL());
+            if (doodleHistory.length > 20) {
+                doodleHistory.shift();
+            }
+        }
+
+        function restoreDoodleFromState(dataUrl) {
+            const dCanvas = document.getElementById('drawing-canvas');
+            const ctx = dCanvas.getContext('2d');
+            const img = new Image();
+            img.onload = () => {
+                ctx.save();
+                ctx.setTransform(1, 0, 0, 1, 0, 0);
+                ctx.clearRect(0, 0, dCanvas.width, dCanvas.height);
+                ctx.drawImage(img, 0, 0, dCanvas.width, dCanvas.height);
+                ctx.restore();
+            };
+            img.src = dataUrl;
+        }
+
+        function undoDoodle() {
+            if (doodleHistory.length > 1) {
+                doodleHistory.pop();
+                restoreDoodleFromState(doodleHistory[doodleHistory.length - 1]);
+                showToast("⏪ 已復原上一步塗鴉", "⏪");
+                playTone(350, 'triangle', 0.1);
+            } else {
+                showToast("⚠️ 已經是最原本的狀態囉！");
+                playTone(200, 'sawtooth', 0.1);
+            }
+        }
+
+        function setupDrawingEvents() {
+            const dCanvas = document.getElementById('drawing-canvas');
+            const ctx = dCanvas.getContext('2d');
+
+            function getCoordinates(e) {
+                const rect = dCanvas.getBoundingClientRect();
+                const clientX = e.type.startsWith('touch') ? e.touches[0].clientX : e.clientX;
+                const clientY = e.type.startsWith('touch') ? e.touches[0].clientY : e.clientY;
+                return { x: clientX - rect.left, y: clientY - rect.top };
+            }
+
+            function startDraw(e) {
+                if (controlMode !== 'draw') return;
+                isDrawing = true;
+                saveDoodleState();
+
+                const coords = getCoordinates(e);
+                ctx.beginPath();
+                ctx.moveTo(coords.x, coords.y);
+                ctx.strokeStyle = isEraser ? 'rgba(253,251,247,1)' : brushColor;
+                ctx.globalCompositeOperation = isEraser ? 'destination-out' : 'source-over';
+                ctx.lineWidth = brushSize;
+
+                drawMove(e);
+                if (e.type === 'touchstart') e.preventDefault();
+            }
+
+            function drawMove(e) {
+                if (!isDrawing || controlMode !== 'draw') return;
+                const coords = getCoordinates(e);
+                if (!isEraser) {
+                    ctx.strokeStyle = brushColor;
+                    ctx.lineWidth = brushSize;
+                    ctx.lineTo(coords.x + (Math.random() - 0.5) * 1.5, coords.y + (Math.random() - 0.5) * 1.5);
+                } else {
+                    ctx.lineTo(coords.x, coords.y);
+                }
+                ctx.stroke();
+                if (e.type === 'touchmove') e.preventDefault();
+            }
+
+            function stopDraw() {
+                if (isDrawing) isDrawing = false;
+            }
+
+            dCanvas.addEventListener('mousedown', startDraw);
+            dCanvas.addEventListener('mousemove', drawMove);
+            dCanvas.addEventListener('mouseup', stopDraw);
+            dCanvas.addEventListener('mouseleave', stopDraw);
+
+            dCanvas.addEventListener('touchstart', startDraw, { passive: false });
+            dCanvas.addEventListener('touchmove', drawMove, { passive: false });
+            dCanvas.addEventListener('touchend', stopDraw);
+        }
+
+        function setBrushColor(color, evt) {
+            const buttons = document.querySelectorAll('.brush-color-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('scale-110', 'border-ink');
+                btn.classList.add('border-transparent');
+            });
+
+            if (color === 'eraser') {
+                isEraser = true;
+                showToast("🧼 橡皮擦模式", "🧼");
+            } else {
+                isEraser = false;
+                brushColor = color;
+                showToast("🖍️ 自然蠟筆已換色", "🖍️");
+            }
+
+            if (evt && evt.currentTarget) {
+                evt.currentTarget.classList.add('scale-110', 'border-ink');
+                evt.currentTarget.classList.remove('border-transparent');
+            }
+            playTone(700, 'sine', 0.05);
+        }
+
+        function updateBrushSize(val) {
+            brushSize = parseInt(val);
+        }
+
+        function clearDoodle() {
+            saveDoodleState();
+            const dCanvas = document.getElementById('drawing-canvas');
+            const ctx = dCanvas.getContext('2d');
+            ctx.clearRect(0, 0, dCanvas.width, dCanvas.height);
+            playTone(180, 'triangle', 0.15);
+            showToast("🧹 手繪塗鴉圖層已清除！");
+        }
+
+        function switchControlMode(mode) {
+            controlMode = mode;
+            const btnSticker = document.getElementById('btn-mode-sticker');
+            const btnDraw = document.getElementById('btn-mode-draw');
+            const doodleBar = document.getElementById('doodle-toolbar');
+            const dCanvas = document.getElementById('drawing-canvas');
+
+            if (mode === 'draw') {
+                deselectAllStickers();
+                dCanvas.classList.remove('pointer-events-none');
+                dCanvas.classList.add('pointer-events-auto', 'cursor-crosshair');
+
+                btnDraw.className = "bg-pastelYellow text-ink font-bold py-1.5 px-4 rounded-xl hand-drawn-border-sm text-xs flex items-center gap-1.5 shadow-cartoon-sm transition-all";
+                btnSticker.className = "bg-white text-gray-500 hover:text-ink font-bold py-1.5 px-4 rounded-xl hand-drawn-border-sm text-xs flex items-center gap-1.5 transition-all opacity-80 hover:opacity-100";
+
+                doodleBar.classList.remove('hidden');
+                showToast("🖍️ 自然蠟筆模式啟動！畫上草叢、聲波或音符吧。");
+            } else {
+                dCanvas.classList.remove('pointer-events-auto', 'cursor-crosshair');
+                dCanvas.classList.add('pointer-events-none');
+
+                btnSticker.className = "bg-pastelYellow text-ink font-bold py-1.5 px-4 rounded-xl hand-drawn-border-sm text-xs flex items-center gap-1.5 shadow-cartoon-sm transition-all";
+                btnDraw.className = "bg-white text-gray-500 hover:text-ink font-bold py-1.5 px-4 rounded-xl hand-drawn-border-sm text-xs flex items-center gap-1.5 transition-all opacity-80 hover:opacity-100";
+
+                doodleBar.classList.add('hidden');
+                showToast("🖐️ 貼紙模式啟動！點選鳴蟲貼紙進行移動與縮放。");
+            }
+            playTone(500, 'sine', 0.08);
+        }
+
+        // --- 4. 展覽濾鏡管理 ---
+        const FILTER_STYLES = {
+            none: { css: '', label: '原圖' },
+            forest: { css: 'saturate(1.25) hue-rotate(15deg) brightness(1.04) contrast(1.04)', label: '森系清新' },
+            sunbeam: { css: 'sepia(0.28) saturate(1.4) brightness(1.06)', label: '盛夏陽光' },
+            ink: { css: 'grayscale(0.85) sepia(0.25) contrast(1.25) brightness(1.02)', label: '水墨草蟲' },
+            night: { css: 'brightness(0.85) contrast(1.15) saturate(1.15) hue-rotate(195deg)', label: '夏夜蟲鳴' }
+        };
+
+        function setFilter(filter) {
+            activeFilter = filter;
+            const video = document.getElementById('video');
+            const customBg = document.getElementById('custom-bg-img');
+            const filterObj = FILTER_STYLES[filter] || FILTER_STYLES.none;
+
+            video.style.filter = filterObj.css;
+            customBg.style.filter = filterObj.css;
+
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-pastelYellow', 'opacity-100');
+                btn.classList.add('bg-white', 'opacity-70');
+            });
+            const activeBtn = document.getElementById(`filter-${filter}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-white', 'opacity-70');
+                activeBtn.classList.add('bg-pastelYellow', 'opacity-100');
+            }
+
+            showToast(`✨ 濾鏡已更新：${filterObj.label}`);
+            playTone(800, 'triangle', 0.05);
+        }
+
+        // --- 5. 比例切換 ---
+        function setAspectRatio(ratio) {
+            currentRatio = ratio;
+            const container = document.getElementById('canvas-container');
+
+            container.classList.remove('aspect-[4/3]', 'aspect-[3/4]', 'aspect-square');
+            if (ratio === '4:3') container.classList.add('aspect-[4/3]');
+            else if (ratio === '3:4') container.classList.add('aspect-[3/4]');
+            else if (ratio === '1:1') container.classList.add('aspect-square');
+
+            document.querySelectorAll('.ratio-btn').forEach(btn => {
+                btn.classList.remove('bg-pastelYellow', 'opacity-100');
+                btn.classList.add('bg-white', 'opacity-70');
+            });
+
+            const activeBtn = document.getElementById('btn-ratio-' + ratio.replace(':', '-'));
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-white', 'opacity-70');
+                activeBtn.classList.add('bg-pastelYellow', 'opacity-100');
+            }
+
+            setTimeout(() => {
+                const oldHistory = [...doodleHistory];
+                initDrawingCanvas();
+                doodleHistory = oldHistory;
+                if (doodleHistory.length > 0) {
+                    restoreDoodleFromState(doodleHistory[doodleHistory.length - 1]);
+                }
+            }, 550);
+
+            showToast(`📐 已切換至 ${ratio} 比例`);
+            playTone(400, 'sine', 0.05);
+        }
+
+        // --- 6. 相機管理 ---
+        async function toggleCamera() {
+            const video = document.getElementById('video');
+            const fallbackBg = document.getElementById('fallback-bg');
+            const btnToggle = document.getElementById('btn-toggle-cam');
+            const textCam = document.getElementById('text-cam-toggle');
+            const btnSwitch = document.getElementById('btn-switch-cam');
+            const indicator = document.getElementById('cam-status-indicator');
+
+            if (activeStream) {
+                stopCameraStream();
+                video.classList.add('hidden');
+                fallbackBg.classList.remove('hidden');
+                btnToggle.classList.remove('bg-rose-200');
+                btnToggle.classList.add('bg-pastelGreen');
+                textCam.innerText = "開啟鏡頭";
+                btnSwitch.classList.add('hidden');
+
+                if (indicator) {
+                    indicator.classList.remove('bg-emerald-400', 'animate-pulse');
+                    indicator.classList.add('bg-gray-300');
+                }
+
+                showToast("📷 相機已關閉，切換至自然拼貼模式");
+                playTone(250, 'sawtooth', 0.1);
+                return;
+            }
+
+            document.getElementById('loading-spinner').classList.remove('hidden');
+            document.getElementById('loading-text').innerText = "相機初始化中...";
+            try {
+                let constraints = {
+                    video: {
+                        facingMode: useFrontCamera ? "user" : "environment",
+                        width: { ideal: 1280 },
+                        height: { ideal: 960 }
+                    },
+                    audio: false
+                };
+
+                try {
+                    activeStream = await navigator.mediaDevices.getUserMedia(constraints);
+                } catch (err) {
+                    constraints = { video: true, audio: false };
+                    activeStream = await navigator.mediaDevices.getUserMedia(constraints);
+                }
+
+                video.srcObject = activeStream;
+                video.setAttribute('autoplay', '');
+                video.setAttribute('muted', '');
+                video.setAttribute('playsinline', '');
+
+                await new Promise((resolve) => {
+                    video.onloadedmetadata = () => {
+                        video.play().then(resolve).catch(resolve);
+                    };
+                    setTimeout(resolve, 1200);
+                });
+
+                video.classList.remove('hidden');
+                fallbackBg.classList.add('hidden');
+
+                btnToggle.classList.remove('bg-pastelGreen');
+                btnToggle.classList.add('bg-rose-200');
+                textCam.innerText = "關閉鏡頭";
+                btnSwitch.classList.remove('hidden');
+
+                if (indicator) {
+                    indicator.classList.remove('bg-gray-300');
+                    indicator.classList.add('bg-emerald-400', 'animate-pulse');
+                }
+
+                showToast("📸 鏡頭已連線！快跟蟲蟲大樂團合照吧！");
+                playTone(650, 'sine', 0.15);
+            } catch (err) {
+                showToast("⚠️ 無法開啟相機，請確認權限或直接用畫布創作！");
+            } finally {
+                document.getElementById('loading-spinner').classList.add('hidden');
+            }
+        }
+
+        function stopCameraStream() {
+            if (activeStream) {
+                activeStream.getTracks().forEach(track => track.stop());
+                activeStream = null;
+            }
+        }
+
+        async function switchCamera() {
+            useFrontCamera = !useFrontCamera;
+            const video = document.getElementById('video');
+            video.classList.toggle('-scale-x-100');
+
+            if (activeStream) {
+                stopCameraStream();
+                activeStream = null;
+                toggleCamera();
+            }
+        }
+
+        // --- 7. 背景上傳 ---
+        function handleBackgroundUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const customBg = document.getElementById('custom-bg-img');
+                const fallbackBg = document.getElementById('fallback-bg');
+
+                customBg.src = e.target.result;
+                customBg.classList.remove('hidden');
+                fallbackBg.classList.add('hidden');
+
+                showToast("🖼 成功導入展場背景照片！");
+                playTone(550, 'sine', 0.1);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // --- 8. 貼紙庫渲染與切換 ---
+        function switchCategory(category, event) {
+            currentCategory = category;
+
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-pastelYellow', 'border-ink', '-mb-[4px]', 'z-10');
+                btn.classList.add('border-transparent', 'hover:bg-gray-100');
+            });
+
+            const activeTab = document.getElementById(`tab-${category}`);
+            if (activeTab) {
+                activeTab.classList.add('active', 'bg-pastelYellow', 'border-ink', '-mb-[4px]', 'z-10');
+                activeTab.classList.remove('border-transparent', 'hover:bg-gray-100');
+            }
+
+            renderStickerCategory(category);
+            playTone(620, 'sine', 0.05);
+        }
+
+        function renderStickerCategory(category) {
+            const gallery = document.getElementById('stickers-gallery');
+            gallery.innerHTML = '';
+
+            if (category === 'text') {
+                gallery.className = "flex flex-col gap-4 p-4 border-2 border-dashed border-gray-100 rounded-xl bg-gray-50/50";
+                gallery.innerHTML = `
+                    <div class="flex flex-col gap-3">
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-xs font-bold text-gray-500"><i class="fa-solid fa-font"></i> 輸入展覽標語或昆蟲擬聲詞：</label>
+                            <input type="text" id="text-sticker-input" class="border-2 border-ink rounded-xl p-2 font-playful text-lg shadow-inner outline-none focus:border-forestGreen transition-colors" placeholder="例如：蟲蟲大樂團 🎵">
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" onclick="quickFillText('蟲蟲大樂團 🎵')" class="text-[11px] bg-white border border-ink px-2 py-0.5 rounded-full hover:bg-pastelYellow">蟲蟲大樂團 🎵</button>
+                            <button type="button" onclick="quickFillText('廣達游於藝 🌿')" class="text-[11px] bg-white border border-ink px-2 py-0.5 rounded-full hover:bg-pastelYellow">廣達游於藝 🌿</button>
+                            <button type="button" onclick="quickFillText('唧唧復唧唧')" class="text-[11px] bg-white border border-ink px-2 py-0.5 rounded-full hover:bg-pastelYellow">唧唧復唧唧</button>
+                            <button type="button" onclick="quickFillText('聽見自然的聲音')" class="text-[11px] bg-white border border-ink px-2 py-0.5 rounded-full hover:bg-pastelYellow">聽見自然的聲音</button>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <label class="text-xs font-bold text-gray-500">選擇顏色：</label>
+                            <input type="color" id="text-sticker-color" value="#2E7D32" class="w-10 h-10 p-0 rounded-lg cursor-pointer border-2 border-ink">
+                        </div>
+                        <button onclick="addTextSticker()" class="mt-1 bg-pastelYellow hover:bg-yellow-200 border-2 border-ink py-2.5 rounded-xl font-bold text-sm shadow-cartoon-sm transition-all transform active:translate-y-1 active:shadow-none flex justify-center items-center gap-2">
+                            <i class="fa-solid fa-plus"></i> 新增文字標籤到畫布
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            gallery.className = "grid grid-cols-4 gap-3 max-h-[290px] overflow-y-auto p-2 border-2 border-dashed border-gray-100 rounded-xl bg-gray-50/50";
+
+            const stickers = STICKERS_DATABASE[category];
+
+            if (stickers.length === 0) {
+                gallery.innerHTML = `
+                    <div class="col-span-4 py-8 text-center text-xs text-gray-400 font-bold">
+                        尚未上傳貼紙哦！<br>請在上方上傳學生手繪昆蟲去背檔。
+                    </div>
+                `;
+                return;
+            }
+
+            stickers.forEach(sticker => {
+                const div = document.createElement('div');
+                div.className = "aspect-square bg-white rounded-xl border-2 border-ink shadow-cartoon-sm hover:scale-105 active:scale-95 transition-all cursor-pointer p-2 flex items-center justify-center overflow-hidden relative group";
+                div.title = sticker.name;
+                div.onclick = () => addStickerToBoard(sticker);
+
+                if (sticker.type === 'svg') {
+                    div.innerHTML = sticker.content;
+                } else if (sticker.type === 'emoji') {
+                    div.innerHTML = `<span class="text-3xl">${sticker.content}</span>`;
+                } else if (sticker.type === 'image') {
+                    div.innerHTML = `<img src="${sticker.content}" class="max-w-full max-h-full object-contain" alt="${sticker.name}">`;
+                }
+
+                if (sticker.id && CUSTOM_SOUNDS[sticker.id]) {
+                    const badge = document.createElement('span');
+                    badge.className = "absolute top-1 right-1 bg-sunAmber text-ink text-[10px] w-5 h-5 rounded-full border border-ink flex items-center justify-center shadow-sm";
+                    badge.title = `已自訂音效：${CUSTOM_SOUNDS[sticker.id].name}`;
+                    badge.innerHTML = `<i class="fa-solid fa-music"></i>`;
+                    div.appendChild(badge);
+                }
+
+                gallery.appendChild(div);
+            });
+        }
+
+        function quickFillText(str) {
+            const input = document.getElementById('text-sticker-input');
+            if (input) input.value = str;
+        }
+
+        function addTextSticker() {
+            const text = document.getElementById('text-sticker-input').value.trim();
+            const color = document.getElementById('text-sticker-color').value;
+            if (!text) {
+                showToast("⚠️ 請先輸入文字喔！", "📝");
+                playTone(200, 'sawtooth', 0.1);
+                return;
+            }
+            addStickerToBoard({ type: 'text', content: text, color: color });
+            document.getElementById('text-sticker-input').value = '';
+        }
+
+        // --- 9. 自訂貼紙拖曳與上傳 ---
+        function handleFileDrop(e) {
+            e.preventDefault();
+            document.getElementById('dropzone').classList.remove('border-ink');
+            processStickerFiles(e.dataTransfer.files);
+        }
+
+        function handleStickerUpload(e) {
+            processStickerFiles(e.target.files);
+        }
+
+        function processStickerFiles(files) {
+            if (!files.length) return;
+
+            Array.from(files).forEach((file, index) => {
+                if (!file.type.startsWith('image/')) {
+                    showToast("❌ 請上傳圖片格式檔案");
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const newSticker = {
+                        id: 'custom_' + Date.now() + '_' + index,
+                        name: file.name.split('.')[0],
+                        type: 'image',
+                        content: e.target.result
+                    };
+
+                    STICKERS_DATABASE.custom.push(newSticker);
+                    switchCategory('custom');
+
+                    const badge = document.getElementById('custom-badge');
+                    badge.innerText = STICKERS_DATABASE.custom.length;
+                    badge.classList.remove('hidden');
+
+                    showToast(`🎨 手繪貼紙已匯入：${newSticker.name}`);
+                    playTone(720, 'sine', 0.15);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // --- 10. 貼紙微調面板 ---
+        function selectSticker(element) {
+            deselectAllStickers();
+            activeStickerElement = element;
+            element.classList.add('active');
+
+            const panel = document.getElementById('sticker-modifier-panel');
+            panel.classList.remove('opacity-40', 'pointer-events-none');
+
+            const targetName = document.getElementById('modifier-target-name');
+            targetName.innerText = `貼紙 #${element.id.replace('sticker-wrap-', '')}`;
+
+            const currentOpacity = Math.round((parseFloat(element.style.opacity) || 1) * 100);
+            document.getElementById('sticker-opacity').value = currentOpacity;
+            document.getElementById('opacity-val').innerText = `${currentOpacity}%`;
+
+            playTone(500, 'sine', 0.05);
+        }
+
+        function deselectAllStickers() {
+            document.querySelectorAll('.sticker-wrapper').forEach(el => el.classList.remove('active'));
+            activeStickerElement = null;
+
+            const panel = document.getElementById('sticker-modifier-panel');
+            panel.classList.add('opacity-40', 'pointer-events-none');
+            document.getElementById('modifier-target-name').innerText = "未選取";
+        }
+
+        function modifyActiveSticker(action, val) {
+            if (!activeStickerElement) return;
+
+            if (action === 'flip') {
+                const isFlipped = activeStickerElement.dataset.flipped === 'true';
+                activeStickerElement.dataset.flipped = !isFlipped;
+                updateStickerTransform(activeStickerElement);
+                showToast("🔄 貼紙已左右翻轉！");
+                playTone(450, 'sine', 0.08);
+            } else if (action === 'opacity') {
+                activeStickerElement.style.opacity = val / 100;
+                document.getElementById('opacity-val').innerText = `${val}%`;
+            } else if (action === 'playSound') {
+                playStickerSound(activeStickerElement.dataset.stickerId);
+            } else if (action === 'duplicate') {
+                stickerCount++;
+                const board = document.getElementById('stickers-board');
+                const orig = activeStickerElement;
+                const clone = document.createElement('div');
+
+                clone.id = `sticker-wrap-${stickerCount}`;
+                clone.className = "sticker-wrapper absolute cursor-grab active:cursor-grabbing p-2 flex items-center justify-center select-none";
+                clone.style.width = orig.style.width;
+                clone.style.height = orig.style.height;
+                clone.style.left = `${parseFloat(orig.style.left) + 25}px`;
+                clone.style.top = `${parseFloat(orig.style.top) + 25}px`;
+                clone.style.opacity = orig.style.opacity;
+
+                clone.dataset.rotation = orig.dataset.rotation;
+                clone.dataset.flipped = orig.dataset.flipped;
+                clone.dataset.scale = orig.dataset.scale || 1;
+                clone.dataset.stickerId = orig.dataset.stickerId || '';
+
+                clone.innerHTML = orig.innerHTML.replace(new RegExp(orig.id, 'g'), clone.id);
+
+                setupStickerEvents(clone);
+                board.appendChild(clone);
+                updateStickerTransform(clone);
+                selectSticker(clone);
+
+                showToast("🦗 貼紙已複製成功！");
+                playPopSound();
+            }
+        }
+
+        function updateStickerTransform(el) {
+            const rot = el.dataset.rotation || 0;
+            const isFlipped = el.dataset.flipped === 'true';
+            const scale = parseFloat(el.dataset.scale) || 1;
+            const scaleX = isFlipped ? -scale : scale;
+            el.style.transform = `rotate(${rot}deg) scaleX(${scaleX}) scaleY(${scale})`;
+        }
+
+        // --- 11. 畫布貼紙拖曳與縮放 ---
+        function addStickerToBoard(sticker) {
+            if (controlMode !== 'sticker') {
+                switchControlMode('sticker');
+            }
+
+            stickerCount++;
+            const board = document.getElementById('stickers-board');
+            const boardRect = board.getBoundingClientRect();
+
+            const wrapper = document.createElement('div');
+            wrapper.id = `sticker-wrap-${stickerCount}`;
+            wrapper.className = "sticker-wrapper absolute cursor-grab active:cursor-grabbing p-2 flex items-center justify-center select-none";
+
+            const startW = sticker.type === 'text' ? 260 : 120;
+            const startH = sticker.type === 'text' ? 80 : 120;
+
+            wrapper.style.width = `${startW}px`;
+            wrapper.style.height = `${startH}px`;
+            wrapper.style.left = `${(boardRect.width / 2) - (startW / 2)}px`;
+            wrapper.style.top = `${(boardRect.height / 2) - (startH / 2)}px`;
+            wrapper.style.opacity = "1";
+
+            wrapper.dataset.rotation = 0;
+            wrapper.dataset.flipped = false;
+            wrapper.dataset.scale = 1;
+            wrapper.dataset.stickerId = sticker.id || '';
+
+            let innerContent = '';
+            if (sticker.type === 'svg') {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(sticker.content, 'image/svg+xml');
+                const svgEl = doc.documentElement;
+                svgEl.setAttribute('width', '100%');
+                svgEl.setAttribute('height', '100%');
+                innerContent = `<div class="w-full h-full pointer-events-none flex items-center justify-center">${svgEl.outerHTML}</div>`;
+            } else if (sticker.type === 'emoji') {
+                innerContent = `<div class="text-7xl select-none pointer-events-none filter drop-shadow-[3px_3px_0px_rgba(255,255,255,1)] flex items-center justify-center w-full h-full">${sticker.content}</div>`;
+            } else if (sticker.type === 'image') {
+                innerContent = `<img src="${sticker.content}" class="w-full h-full object-contain pointer-events-none filter drop-shadow-[4px_4px_0px_rgba(255,255,255,1)]" alt="sticker">`;
+            } else if (sticker.type === 'text') {
+                innerContent = `<div class="text-[2.6rem] font-playful font-bold select-none pointer-events-none filter drop-shadow-[4px_4px_0px_rgba(255,255,255,1)] whitespace-nowrap custom-text-sticker flex items-center justify-center w-full h-full" style="color: ${sticker.color};">${sticker.content}</div>`;
+            }
+
+            wrapper.innerHTML = `
+                ${innerContent}
+                <button class="handle delete-btn absolute -top-2.5 -right-2.5 bg-rose-500 text-white w-7 h-7 rounded-full border-2 border-ink flex items-center justify-center shadow-md hover:bg-rose-600 active:scale-95 text-xs font-bold" onclick="removeSticker('${wrapper.id}', event)">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="handle transform-btn absolute -bottom-2.5 -right-2.5 bg-pastelYellow text-ink w-7 h-7 rounded-full border-2 border-ink flex items-center justify-center shadow-md hover:bg-amber-300 cursor-se-resize text-xs">
+                    <i class="fa-solid fa-arrows-spin"></i>
+                </div>
+                <button class="handle layer-btn absolute -bottom-2.5 -left-2.5 bg-pastelBlue text-ink w-7 h-7 rounded-full border-2 border-ink flex items-center justify-center shadow-md hover:bg-sky-200 text-xs" onclick="bringToFront('${wrapper.id}', event)" title="移到最前面">
+                    <i class="fa-solid fa-layer-group"></i>
+                </button>
+                <button class="handle layer-down-btn absolute -top-2.5 -left-2.5 bg-pastelGreen text-ink w-7 h-7 rounded-full border-2 border-ink flex items-center justify-center shadow-md hover:bg-emerald-200 text-xs" onclick="sendToBack('${wrapper.id}', event)" title="移到最後面">
+                    <i class="fa-solid fa-layer-group" style="transform: rotate(180deg)"></i>
+                </button>
+            `;
+
+            setupStickerEvents(wrapper);
+            board.appendChild(wrapper);
+            updateStickerTransform(wrapper);
+            selectSticker(wrapper);
+
+            playStickerSound(sticker);
+        }
+
+        function removeSticker(id, event) {
+            if (event) event.stopPropagation();
+            const el = document.getElementById(id);
+            if (el) el.remove();
+            if (activeStickerElement?.id === id) deselectAllStickers();
+            playTone(180, 'sawtooth', 0.1);
+        }
+
+        function clearAllStickers() {
+            document.getElementById('stickers-board').innerHTML = '';
+            deselectAllStickers();
+            showToast("🧹 已清除所有的貼紙！");
+            playTone(150, 'sawtooth', 0.2);
+        }
+
+        function bringToFront(id, event) {
+            if (event) event.stopPropagation();
+            const el = document.getElementById(id);
+            if (el) {
+                el.parentNode.appendChild(el);
+                showToast("🔝 貼紙已提到最前層");
+                playTone(400, 'sine', 0.05);
+            }
+        }
+
+        function sendToBack(id, event) {
+            if (event) event.stopPropagation();
+            const el = document.getElementById(id);
+            if (el && el.parentNode.firstChild !== el) {
+                el.parentNode.insertBefore(el, el.parentNode.firstChild);
+                showToast("⬇️ 貼紙已移到最底層");
+                playTone(300, 'sine', 0.05);
+            }
+        }
+
+        function setupStickerEvents(el) {
+            const transformBtn = el.querySelector('.transform-btn');
+
+            el.addEventListener('mousedown', startDrag);
+            el.addEventListener('touchstart', startDrag, { passive: false });
+
+            function startDrag(e) {
+                if (e.target.closest('.handle') || controlMode !== 'sticker') return;
+                selectSticker(el);
+                isDragging = true;
+
+                const clientX = e.type.startsWith('touch') ? e.touches[0].clientX : e.clientX;
+                const clientY = e.type.startsWith('touch') ? e.touches[0].clientY : e.clientY;
+
+                startX = clientX;
+                startY = clientY;
+                startLeft = parseFloat(el.style.left) || 0;
+                startTop = parseFloat(el.style.top) || 0;
+
+                document.addEventListener('mousemove', doDrag);
+                document.addEventListener('touchmove', doDrag, { passive: false });
+                document.addEventListener('mouseup', stopDrag);
+                document.addEventListener('touchend', stopDrag);
+
+                if (e.type === 'touchstart') e.preventDefault();
+            }
+
+            function doDrag(e) {
+                if (!isDragging) return;
+                const clientX = e.type.startsWith('touch') ? e.touches[0].clientX : e.clientX;
+                const clientY = e.type.startsWith('touch') ? e.touches[0].clientY : e.clientY;
+
+                el.style.left = `${startLeft + (clientX - startX)}px`;
+                el.style.top = `${startTop + (clientY - startY)}px`;
+
+                if (e.type === 'touchmove') e.preventDefault();
+            }
+
+            function stopDrag() {
+                isDragging = false;
+                document.removeEventListener('mousemove', doDrag);
+                document.removeEventListener('touchmove', doDrag);
+                document.removeEventListener('mouseup', stopDrag);
+                document.removeEventListener('touchend', stopDrag);
+            }
+
+            transformBtn.addEventListener('mousedown', startTransform);
+            transformBtn.addEventListener('touchstart', startTransform, { passive: false });
+
+            function startTransform(e) {
+                e.stopPropagation();
+                e.preventDefault();
+                isTransforming = true;
+
+                const clientX = e.type.startsWith('touch') ? e.touches[0].clientX : e.clientX;
+                const clientY = e.type.startsWith('touch') ? e.touches[0].clientY : e.clientY;
+
+                const rect = el.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+
+                const dx = clientX - centerX;
+                const dy = clientY - centerY;
+
+                startAngle = Math.atan2(dy, dx) - (parseFloat(el.dataset.rotation) * Math.PI / 180);
+                el.dataset.initialDistance = Math.sqrt(dx * dx + dy * dy);
+                el.dataset.startScale = el.dataset.scale || 1;
+
+                document.addEventListener('mousemove', doTransform);
+                document.addEventListener('touchmove', doTransform, { passive: false });
+                document.addEventListener('mouseup', stopTransform);
+                document.addEventListener('touchend', stopTransform);
+            }
+
+            function doTransform(e) {
+                if (!isTransforming) return;
+
+                const clientX = e.type.startsWith('touch') ? e.touches[0].clientX : e.clientX;
+                const clientY = e.type.startsWith('touch') ? e.touches[0].clientY : e.clientY;
+
+                const rect = el.getBoundingClientRect();
+                const parentRect = document.getElementById('stickers-board').getBoundingClientRect();
+                const centerX = (rect.left - parentRect.left) + rect.width / 2;
+                const centerY = (rect.top - parentRect.top) + rect.height / 2;
+
+                const dx = (clientX - parentRect.left) - centerX;
+                const dy = (clientY - parentRect.top) - centerY;
+
+                let angleDeg = (Math.atan2(dy, dx) - startAngle) * 180 / Math.PI;
+                angleDeg = (angleDeg + 360) % 360;
+
+                const currentDistance = Math.sqrt(dx * dx + dy * dy);
+                const initialDistance = parseFloat(el.dataset.initialDistance) || 1;
+                const startScale = parseFloat(el.dataset.startScale) || 1;
+                let newScale = Math.min(Math.max(startScale * (currentDistance / initialDistance), 0.2), 6);
+
+                el.dataset.scale = newScale;
+                el.dataset.rotation = angleDeg;
+                updateStickerTransform(el);
+
+                if (e.type === 'touchmove') e.preventDefault();
+            }
+
+            function stopTransform() {
+                isTransforming = false;
+                document.removeEventListener('mousemove', doTransform);
+                document.removeEventListener('touchmove', doTransform);
+                document.removeEventListener('mouseup', stopTransform);
+                document.removeEventListener('touchend', stopTransform);
+            }
+        }
+
+        // --- 12. 影像裁切繪製引擎 ---
+        function drawImageCover(ctx, img, x, y, w, h, mirrored = false) {
+            const imgW = img.videoWidth || img.naturalWidth || img.width || w;
+            const imgH = img.videoHeight || img.naturalHeight || img.height || h;
+
+            const imgRatio = imgW / imgH;
+            const canvasRatio = w / h;
+            let drawW, drawH;
+
+            if (imgRatio > canvasRatio) {
+                drawH = h;
+                drawW = h * imgRatio;
+            } else {
+                drawW = w;
+                drawH = w / imgRatio;
+            }
+
+            const offsetX = (w - drawW) / 2;
+            const offsetY = (h - drawH) / 2;
+
+            ctx.save();
+            if (mirrored) {
+                ctx.translate(x + w, y);
+                ctx.scale(-1, 1);
+            } else {
+                ctx.translate(x, y);
+            }
+            ctx.drawImage(img, 0, 0, imgW, imgH, offsetX, offsetY, drawW, drawH);
+            ctx.restore();
+        }
+
+        // --- 13. 照片合成引擎 (含濾鏡、音符點綴、貼紙、手繪塗鴉) ---
+        async function capturePhoto() {
+            document.getElementById('loading-spinner').classList.remove('hidden');
+            document.getElementById('loading-text').innerText = "蟲蟲魔法合成中...";
+
+            deselectAllStickers();
+            await new Promise(resolve => setTimeout(resolve, 250));
+
+            const video = document.getElementById('video');
+            const customBg = document.getElementById('custom-bg-img');
+
+            const captureCanvas = document.createElement('canvas');
+            const ctx = captureCanvas.getContext('2d');
+
+            const board = document.getElementById('stickers-board');
+            const boardRect = board.getBoundingClientRect();
+            const boardW = boardRect.width;
+            const boardH = boardRect.height;
+
+            const maxOutputSize = 1280;
+            const qualityFactor = maxOutputSize / Math.max(boardW, boardH);
+
+            const W = Math.round(boardW * qualityFactor);
+            const H = Math.round(boardH * qualityFactor);
+
+            captureCanvas.width = W;
+            captureCanvas.height = H;
+
+            ctx.filter = (FILTER_STYLES[activeFilter] && FILTER_STYLES[activeFilter].css) || 'none';
+
+            // 1. 繪製底層影像或森系草原背景
+            if (activeStream && !video.classList.contains('hidden')) {
+                if (video.readyState < 2) {
+                    try { await video.play(); } catch (e) { console.warn(e); }
+                }
+                drawImageCover(ctx, video, 0, 0, W, H, useFrontCamera);
+            } else if (!customBg.classList.contains('hidden') && customBg.src) {
+                drawImageCover(ctx, customBg, 0, 0, W, H, false);
+            } else {
+                const gradient = ctx.createLinearGradient(0, 0, W, H);
+                gradient.addColorStop(0, '#E8F5E9');
+                gradient.addColorStop(0.5, '#FDFBF7');
+                gradient.addColorStop(1, '#FEF3C7');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, W, H);
+
+                ctx.strokeStyle = 'rgba(46, 125, 50, 0.05)';
+                ctx.lineWidth = 4 * qualityFactor;
+                const step = 48 * qualityFactor;
+                for (let x = 0; x < W; x += step) {
+                    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+                }
+                for (let y = 0; y < H; y += step) {
+                    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+                }
+            }
+
+            ctx.filter = 'none';
+
+            // 2. 若開啟音符特效，在照片四周點綴繽紛音符
+            if (notesEnabled) {
+                ctx.save();
+                const symbols = ['♪', '♫', '♬'];
+                const colors = ['#2E7D32', '#F59E0B', '#0284C7', '#E11D48'];
+                for (let i = 0; i < 16; i++) {
+                    const nx = (0.06 + Math.random() * 0.88) * W;
+                    const ny = (0.08 + Math.random() * 0.84) * H;
+                    const nSize = (20 + Math.random() * 18) * qualityFactor;
+                    ctx.font = `bold ${nSize}px "Fredoka One", sans-serif`;
+                    ctx.lineWidth = 6 * qualityFactor;
+                    ctx.strokeStyle = '#FFFFFF';
+                    ctx.fillStyle = colors[i % colors.length];
+                    ctx.globalAlpha = 0.8;
+                    const sym = symbols[i % symbols.length];
+                    ctx.strokeText(sym, nx, ny);
+                    ctx.fillText(sym, nx, ny);
+                }
+                ctx.restore();
+            }
+
+            // 3. 繪製貼紙層
+            const stickers = Array.from(document.querySelectorAll('.sticker-wrapper'));
+            const globalScale = qualityFactor;
+
+            for (const stick of stickers) {
+                const left = parseFloat(stick.style.left) || 0;
+                const top = parseFloat(stick.style.top) || 0;
+                const width = parseFloat(stick.style.width) || 120;
+                const height = parseFloat(stick.style.height) || 120;
+                const opacity = parseFloat(stick.style.opacity) || 1;
+
+                const canvasCenterX = (left + width / 2) * globalScale;
+                const canvasCenterY = (top + height / 2) * globalScale;
+
+                const rotation = parseFloat(stick.dataset.rotation) || 0;
+                const isFlipped = stick.dataset.flipped === 'true';
+                const stickerScale = parseFloat(stick.dataset.scale) || 1;
+
+                const padding = 16;
+                const canvasInnerWidth = Math.max(0, width - padding) * globalScale;
+                const canvasInnerHeight = Math.max(0, height - padding) * globalScale;
+
+                ctx.save();
+                ctx.translate(canvasCenterX, canvasCenterY);
+                ctx.rotate(rotation * Math.PI / 180);
+                if (isFlipped) ctx.scale(-1, 1);
+                ctx.scale(stickerScale, stickerScale);
+                ctx.globalAlpha = opacity;
+
+                const svgEl = stick.querySelector('svg');
+                const imgEl = stick.querySelector('img');
+                const emojiDiv = stick.querySelector('.text-7xl');
+                const textDiv = stick.querySelector('.custom-text-sticker');
+
+                if (svgEl) {
+                    const clonedSvg = svgEl.cloneNode(true);
+                    clonedSvg.setAttribute('width', canvasInnerWidth + 'px');
+                    clonedSvg.setAttribute('height', canvasInnerHeight + 'px');
+
+                    const svgString = new XMLSerializer().serializeToString(clonedSvg);
+                    const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+                    const url = URL.createObjectURL(svgBlob);
+
+                    await new Promise((resolve) => {
+                        const img = new Image();
+                        img.onload = () => {
+                            ctx.drawImage(img, -canvasInnerWidth / 2, -canvasInnerHeight / 2, canvasInnerWidth, canvasInnerHeight);
+                            URL.revokeObjectURL(url);
+                            resolve();
+                        };
+                        img.onerror = () => {
+                            URL.revokeObjectURL(url);
+                            resolve();
+                        };
+                        img.src = url;
+                    });
+                } else if (imgEl) {
+                    const natW = imgEl.naturalWidth || canvasInnerWidth;
+                    const natH = imgEl.naturalHeight || canvasInnerHeight;
+                    const fitScale = Math.min(canvasInnerWidth / natW, canvasInnerHeight / natH);
+                    const drawW = natW * fitScale;
+                    const drawH = natH * fitScale;
+
+                    ctx.shadowColor = "white";
+                    ctx.shadowBlur = 0;
+                    const steps = 8;
+                    const bWidth = 8 * globalScale;
+                    for (let i = 0; i < steps; i++) {
+                        ctx.shadowOffsetX = bWidth * Math.cos(2 * Math.PI * i / steps);
+                        ctx.shadowOffsetY = bWidth * Math.sin(2 * Math.PI * i / steps);
+                        ctx.drawImage(imgEl, -drawW / 2, -drawH / 2, drawW, drawH);
+                    }
+                    ctx.shadowColor = "rgba(51,45,45,0.75)";
+                    ctx.shadowOffsetX = 4 * globalScale;
+                    ctx.shadowOffsetY = 4 * globalScale;
+                    ctx.drawImage(imgEl, -drawW / 2, -drawH / 2, drawW, drawH);
+
+                    ctx.shadowColor = "transparent";
+                    ctx.drawImage(imgEl, -drawW / 2, -drawH / 2, drawW, drawH);
+                } else if (emojiDiv) {
+                    const fontSize = 70 * globalScale;
+                    ctx.font = `bold ${fontSize}px "Segoe UI Emoji", "Apple Color Emoji", sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+
+                    ctx.shadowColor = "rgba(255, 255, 255, 1)";
+                    ctx.shadowBlur = 0;
+                    ctx.shadowOffsetX = 3 * globalScale;
+                    ctx.shadowOffsetY = 3 * globalScale;
+                    ctx.fillText(emojiDiv.innerText, 0, 0);
+                    ctx.shadowOffsetX = -3 * globalScale;
+                    ctx.shadowOffsetY = -3 * globalScale;
+                    ctx.fillText(emojiDiv.innerText, 0, 0);
+
+                    ctx.shadowColor = "rgba(51, 45, 45, 0.75)";
+                    ctx.shadowOffsetX = 6 * globalScale;
+                    ctx.shadowOffsetY = 6 * globalScale;
+                    ctx.fillText(emojiDiv.innerText, 0, 0);
+                } else if (textDiv) {
+                    const fontSize = 42 * globalScale;
+                    ctx.font = `bold ${fontSize}px "Fredoka One", "Quicksand", "Noto Sans TC", sans-serif`;
+                    ctx.fillStyle = textDiv.style.color;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+
+                    ctx.lineWidth = 14 * globalScale;
+                    ctx.strokeStyle = "rgba(255, 255, 255, 1)";
+                    ctx.lineJoin = "round";
+                    ctx.shadowColor = "rgba(51, 45, 45, 0.75)";
+                    ctx.shadowOffsetX = 6 * globalScale;
+                    ctx.shadowOffsetY = 6 * globalScale;
+                    ctx.strokeText(textDiv.innerText, 0, 0);
+
+                    ctx.shadowColor = "transparent";
+                    ctx.fillText(textDiv.innerText, 0, 0);
+                }
+
+                ctx.restore();
+            }
+
+            // 4. 繪製手繪塗鴉層
+            const dCanvas = document.getElementById('drawing-canvas');
+            if (dCanvas) {
+                ctx.save();
+                ctx.drawImage(dCanvas, 0, 0, W, H);
+                ctx.restore();
+            }
+
+            // 5. 輸出並更新拍立得彈窗
+            const polaroidFrame = document.getElementById('polaroid-frame');
+            polaroidFrame.style.aspectRatio = `${boardW} / ${boardH}`;
+
+            document.getElementById('polaroid-img').src = captureCanvas.toDataURL('image/png');
+
+            const dateObj = new Date();
+            document.getElementById('polaroid-date').innerText = `🦗 廣達《游於藝》鳴蟲特展－蟲蟲大樂團 • ${dateObj.getFullYear()}.${dateObj.getMonth() + 1}.${dateObj.getDate()}`;
+            document.getElementById('polaroid-text').value = '';
+
+            document.getElementById('loading-spinner').classList.add('hidden');
+            toggleModal('result-modal');
+            playShutterSound();
+            showToast("📸 喀嚓！你的專屬鳴蟲展拍立得已完成！", "🎵");
+        }
+
+        // --- 14. 拍立得合成與打包下載 / 展覽直連 QR Code 產生 ---
+        let currentQRDownloadUrl = '';
+        const QR_CONFIG_STORAGE_KEY = 'quanta_insects_qr_config_v2_exhibition';
+
+        function loadQRConfig() {
+            try {
+                const raw = localStorage.getItem(QR_CONFIG_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    return {
+                        provider: parsed.provider || 'gas',
+                        imgbbKey: parsed.imgbbKey || '',
+                        gasUrl: parsed.gasUrl || DEFAULT_GAS_URL
+                    };
+                }
+            } catch (e) {}
+            // 預設直接使用內建的展覽 Google Apps Script 網址
+            return { provider: 'gas', imgbbKey: '', gasUrl: DEFAULT_GAS_URL };
+        }
+
+        function saveQRConfig(cfg) {
+            try {
+                localStorage.setItem(QR_CONFIG_STORAGE_KEY, JSON.stringify(cfg));
+            } catch (e) {}
+        }
+
+        function syncQRSettingsUI() {
+            const cfg = loadQRConfig();
+            const providerEl = document.getElementById('qr-provider-select');
+            const imgbbEl = document.getElementById('qr-imgbb-key');
+            const gasEl = document.getElementById('qr-gas-url');
+            if (providerEl) providerEl.value = cfg.provider || 'gas';
+            if (imgbbEl) imgbbEl.value = cfg.imgbbKey || '';
+            if (gasEl) gasEl.value = cfg.gasUrl || DEFAULT_GAS_URL;
+            onQRProviderChange();
+        }
+
+        function resetDefaultGASUrl() {
+            document.getElementById('qr-provider-select').value = 'gas';
+            document.getElementById('qr-gas-url').value = DEFAULT_GAS_URL;
+            onQRProviderChange();
+            saveQRConfig({ provider: 'gas', imgbbKey: '', gasUrl: DEFAULT_GAS_URL });
+            showToast("↺ 已恢復內建的展覽專屬 GAS 網址！", "☁️");
+            playTone(640, 'sine', 0.08);
+        }
+
+        function onQRProviderChange() {
+            const val = document.getElementById('qr-provider-select').value;
+            document.getElementById('qr-config-imgbb').classList.toggle('hidden', val !== 'imgbb');
+            document.getElementById('qr-config-gas').classList.toggle('hidden', val !== 'gas');
+        }
+
+        function toggleQRSettings() {
+            const panel = document.getElementById('qr-settings-panel');
+            if (panel.classList.contains('hidden')) {
+                syncQRSettingsUI();
+                panel.classList.remove('hidden');
+            } else {
+                panel.classList.add('hidden');
+            }
+            playTone(520, 'sine', 0.05);
+        }
+
+        function openQRSettingsFromError() {
+            syncQRSettingsUI();
+            document.getElementById('qr-settings-panel').classList.remove('hidden');
+            playTone(520, 'sine', 0.05);
+        }
+
+        function saveQRSettingsAndRetry() {
+            const provider = document.getElementById('qr-provider-select').value;
+            const imgbbKey = document.getElementById('qr-imgbb-key').value.trim();
+            const gasUrl = document.getElementById('qr-gas-url').value.trim() || DEFAULT_GAS_URL;
+
+            if (provider === 'imgbb' && !imgbbKey) {
+                showToast("⚠️ 請先輸入 ImgBB API Key！", "🔑");
+                return;
+            }
+            if (provider === 'gas' && gasUrl.endsWith('/dev')) {
+                showToast("⚠️ 請貼上結尾為 /exec 的正式部署網址（不能使用 /dev）！", "🔗");
+                return;
+            }
+
+            saveQRConfig({ provider, imgbbKey, gasUrl });
+            document.getElementById('qr-settings-panel').classList.add('hidden');
+            showToast("✅ 雲端設定已儲存，正在重新產生 QR Code！", "☁️");
+            generatePolaroidQRCode();
+        }
+
+        function copyTextFallback(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+        }
+
+        function copyGASSnippet() {
+            const snippet = `function doGet(e) {\n  return ContentService.createTextOutput(JSON.stringify({ status: 'ok', message: '鳴蟲展拍貼機 GAS 運作正常！' }))\n    .setMimeType(ContentService.MimeType.JSON);\n}\n\nfunction doPost(e) {\n  try {\n    var data = JSON.parse(e.postData.contents);\n    var blob = Utilities.newBlob(Utilities.base64Decode(data.image), 'image/jpeg', data.filename || ('polaroid_' + Date.now() + '.jpg'));\n    var folderName = '鳴蟲展拍貼機照片';\n    var folders = DriveApp.getFoldersByName(folderName);\n    var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(folderName);\n    var file = folder.createFile(blob);\n    try {\n      file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);\n    } catch (shareErr) {\n      throw new Error('無法將檔案設為公開檢視，若使用學校教育帳號請改用個人 Gmail 建立');\n    }\n    var directImageUrl = 'https://lh3.googleusercontent.com/d/' + file.getId();\n    return ContentService.createTextOutput(JSON.stringify({ status: 'success', url: directImageUrl }))\n      .setMimeType(ContentService.MimeType.JSON);\n  } catch (err) {\n    return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: err.toString() }))\n      .setMimeType(ContentService.MimeType.JSON);\n  }\n}`;
+            try {
+                copyTextFallback(snippet);
+                showToast("📋 已複製新版 GAS 程式碼（掃描直接顯示大圖，長按可存相簿）", "✨");
+                playTone(720, 'sine', 0.08);
+            } catch (e) {
+                showToast("⚠️ 複製失敗，請重試", "⚠️");
+            }
+        }
+
+        function fetchWithTimeout(url, options = {}, timeoutMs = 15000) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+            return fetch(url, { ...options, signal: controller.signal }).finally(() => clearTimeout(timer));
+        }
+
+        async function buildPolaroidCanvas() {
+            const capturedImg = document.getElementById('polaroid-img');
+            const memoText = document.getElementById('polaroid-text').value || "蟲蟲大樂團，一起聽見自然！ 🎵";
+            const dateText = document.getElementById('polaroid-date').innerText;
+
+            const polaroidCanvas = document.createElement('canvas');
+            const ctx = polaroidCanvas.getContext('2d');
+
+            polaroidCanvas.width = 1400;
+            const W = polaroidCanvas.width;
+
+            const photoX = 80;
+            const photoY = 80;
+            const photoW = W - 160;
+
+            const natW = capturedImg.naturalWidth || 1280;
+            const natH = capturedImg.naturalHeight || 960;
+            const capturedRatio = natH / natW;
+            const photoH = Math.round(photoW * capturedRatio);
+
+            polaroidCanvas.height = photoY + photoH + 360;
+            const H = polaroidCanvas.height;
+
+            // 自然米白相紙基底
+            ctx.fillStyle = '#FDFBF7';
+            ctx.fillRect(0, 0, W, H);
+
+            // 外框線
+            ctx.strokeStyle = '#332D2D';
+            ctx.lineWidth = 14;
+            ctx.strokeRect(7, 7, W - 14, H - 14);
+
+            // 照片黑框
+            ctx.strokeStyle = '#332D2D';
+            ctx.lineWidth = 8;
+            ctx.strokeRect(photoX - 4, photoY - 4, photoW + 8, photoH + 8);
+
+            await new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => {
+                    ctx.drawImage(img, photoX, photoY, photoW, photoH);
+                    resolve();
+                };
+                img.onerror = () => resolve();
+                img.src = capturedImg.src;
+            });
+
+            // 底部手寫字
+            ctx.fillStyle = '#2E7D32';
+            ctx.textAlign = 'center';
+            ctx.font = 'bold 56px "Fredoka One", "Quicksand", "Noto Sans TC", sans-serif';
+            ctx.fillText(memoText, W / 2, photoY + photoH + 160);
+
+            // 展覽日期與名稱
+            ctx.fillStyle = '#8B5A2B';
+            ctx.font = 'bold 28px "Quicksand", "Noto Sans TC", sans-serif';
+            ctx.fillText(dateText, W / 2, photoY + photoH + 275);
+
+            return polaroidCanvas;
+        }
+
+        async function downloadPolaroid() {
+            const polaroidCanvas = await buildPolaroidCanvas();
+            const link = document.createElement('a');
+            link.download = `quanta_insects_polaroid_${Date.now()}.png`;
+            link.href = polaroidCanvas.toDataURL('image/png');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showToast("💾 鳴蟲展紀念拍立得已下載！", "🌿");
+            playTone(900, 'sine', 0.2);
+        }
+
+        async function uploadPolaroidToCloud(blob, base64Data, filename) {
+            const cfg = loadQRConfig();
+
+            // 模式 1（預設）：Google Apps Script（上傳至展覽專屬 Google 雲端硬碟）
+            if (cfg.provider === 'gas') {
+                const targetGasUrl = cfg.gasUrl || DEFAULT_GAS_URL;
+                const res = await fetchWithTimeout(targetGasUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ image: base64Data, filename: filename })
+                }, 25000);
+
+                const rawText = await res.text();
+                let data = null;
+                try {
+                    data = JSON.parse(rawText);
+                } catch (parseErr) {
+                    throw new Error('GAS 未回傳正確資料（可能跳轉至登入頁）。請確認部署時「誰可以存取」已設為「所有人」。');
+                }
+
+                if (res.ok && data && data.url) {
+                    return { url: data.url, hint: '📱 掃描後直接顯示大圖，長按圖片即可儲存到手機相簿！' };
+                }
+                if (data && data.message) {
+                    throw new Error(`GAS 執行錯誤：${data.message}`);
+                }
+                throw new Error('Google Apps Script 回傳格式錯誤，請確認已建立新版本並部署為「所有人」可存取');
+            }
+
+            // 模式 2：ImgBB 免費圖床（支援完整跨網域 CORS）
+            if (cfg.provider === 'imgbb' && cfg.imgbbKey) {
+                const formData = new FormData();
+                formData.append('image', base64Data);
+                const endpoint = `https://api.imgbb.com/1/upload?expiration=3600&key=${encodeURIComponent(cfg.imgbbKey)}`;
+                const res = await fetchWithTimeout(endpoint, { method: 'POST', body: formData }, 20000);
+                const data = await res.json();
+                if (res.ok && data && data.success && data.data && data.data.url) {
+                    return { url: data.data.url, hint: '⏳ ImgBB 雲端暫存連結約保留 60 分鐘，掃描後長按圖片即可存相簿' };
+                }
+                throw new Error(data?.error?.message || 'ImgBB API Key 無效或上傳失敗');
+            }
+
+            // 模式 3：自動公開通道（依序嘗試多個免費暫存服務）
+            const errors = [];
+            try {
+                const fd1 = new FormData();
+                fd1.append('file', blob, filename);
+                const res1 = await fetchWithTimeout('https://tmpfiles.org/api/v1/upload', { method: 'POST', body: fd1 }, 12000);
+                const json1 = await res1.json();
+                if (res1.ok && json1?.status === 'success' && json1?.data?.url) {
+                    const directUrl = json1.data.url.replace('tmpfiles.org/', 'tmpfiles.org/dl/');
+                    return { url: directUrl, hint: '⏳ 公開暫存連結約保留 60 分鐘，請盡快掃描儲存' };
+                }
+                errors.push('tmpfiles.org 回傳異常');
+            } catch (e) {
+                errors.push('tmpfiles.org 受限');
+            }
+
+            try {
+                const fd2 = new FormData();
+                fd2.append('files[]', blob, filename);
+                const res2 = await fetchWithTimeout('https://uguu.se/upload', { method: 'POST', body: fd2 }, 12000);
+                const json2 = await res2.json();
+                if (res2.ok && json2?.success && json2?.files?.[0]?.url) {
+                    return { url: json2.files[0].url, hint: '⏳ 公開暫存連結約保留 3 小時，請盡快掃描儲存' };
+                }
+                errors.push('uguu.se 回傳異常');
+            } catch (e) {
+                errors.push('uguu.se 受限');
+            }
+
+            throw new Error(`公開通道受瀏覽器 CORS 或網路限制（${errors.join(' / ')}）`);
+        }
+
+        function renderQRCodeToModal(url, hintText) {
+            currentQRDownloadUrl = url;
+            const qrContainer = document.getElementById('qrcode-container');
+            qrContainer.innerHTML = '';
+
+            if (typeof QRCode === 'undefined') {
+                throw new Error('QR Code 產生器載入失敗，請確認網路連線');
+            }
+
+            new QRCode(qrContainer, {
+                text: url,
+                width: 220,
+                height: 220,
+                colorDark: '#332D2D',
+                colorLight: '#FFFFFF',
+                correctLevel: QRCode.CorrectLevel.M
+            });
+
+            const openLink = document.getElementById('qr-open-link');
+            if (openLink) openLink.href = url;
+
+            const expireHint = document.getElementById('qr-expire-hint');
+            if (expireHint && hintText) expireHint.innerText = hintText;
+
+            document.getElementById('qr-loading').classList.add('hidden');
+            document.getElementById('qr-error').classList.add('hidden');
+            document.getElementById('qr-ready').classList.remove('hidden');
+        }
+
+        async function generatePolaroidQRCode() {
+            const modal = document.getElementById('qr-modal');
+            modal.classList.remove('hidden');
+
+            document.getElementById('qr-loading').classList.remove('hidden');
+            document.getElementById('qr-ready').classList.add('hidden');
+            document.getElementById('qr-error').classList.add('hidden');
+            document.getElementById('qr-loading-text').innerText = '正在合成拍立得並上傳至展覽雲端...';
+
+            try {
+                const polaroidCanvas = await buildPolaroidCanvas();
+                const dataUrl = polaroidCanvas.toDataURL('image/jpeg', 0.88);
+                const base64Data = dataUrl.split(',')[1];
+                const blob = await new Promise((resolve) => polaroidCanvas.toBlob(resolve, 'image/jpeg', 0.88));
+                const filename = `quanta_insects_polaroid_${Date.now()}.jpg`;
+
+                const result = await uploadPolaroidToCloud(blob, base64Data, filename);
+                renderQRCodeToModal(result.url, result.hint);
+                playTone(880, 'sine', 0.12);
+                showToast("📱 拍立得 QR Code 已產生，快用手機掃描吧！", "✨");
+            } catch (err) {
+                console.warn('產生雲端 QR Code 失敗：', err);
+                document.getElementById('qr-loading').classList.add('hidden');
+                document.getElementById('qr-ready').classList.add('hidden');
+                document.getElementById('qr-error').classList.remove('hidden');
+                document.getElementById('qr-error-msg').innerText = err.message || '無法連線至雲端上傳服務';
+                playTone(220, 'sawtooth', 0.12);
+            }
+        }
+
+        function generateManualQRCode() {
+            const input = document.getElementById('qr-manual-url');
+            const url = (input?.value || '').trim();
+            if (!url || !/^https?:\/\//i.test(url)) {
+                showToast("⚠️ 請輸入有效的圖片網址（需以 http:// 或 https:// 開頭）", "🔗");
+                return;
+            }
+            try {
+                renderQRCodeToModal(url, '🔗 已由手動貼上的圖片網址產生 QR Code');
+                playTone(820, 'sine', 0.1);
+                showToast("📱 已產生 QR Code！", "✨");
+            } catch (err) {
+                showToast("⚠️ QR Code 產生失敗：" + err.message, "⚠️");
+            }
+        }
+
+        function copyQRLink() {
+            if (!currentQRDownloadUrl) return;
+            try {
+                copyTextFallback(currentQRDownloadUrl);
+                showToast("🔗 已複製拍立得大圖連結！", "📋");
+                playTone(720, 'sine', 0.08);
+            } catch (e) {
+                showToast("⚠️ 無法自動複製，請點擊「開啟大圖」", "⚠️");
+            }
+        }
+
+        function closeQRModal() {
+            document.getElementById('qr-modal').classList.add('hidden');
+            playTone(460, 'sine', 0.05);
+        }
+
+        // --- 15. UI 輔助功能 ---
+        function toggleModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.toggle('hidden');
+            playTone(500, 'sine', 0.05);
+        }
+
+        function showToast(message, icon = "🎵") {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').innerText = message;
+            document.getElementById('toast-icon').innerText = icon;
+
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
